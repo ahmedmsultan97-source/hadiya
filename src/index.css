@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: false;
+}
+
+/* ثيم daisyUI بألوان هديّة — فاتح */
+@plugin "daisyui/theme" {
+  name: "hadiya";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #fffaf2;
+  --color-base-200: #f7f0e6;
+  --color-base-300: #efe3d0;
+  --color-base-content: #3a2e2a;
+  --color-primary: #c96f7f;
+  --color-primary-content: #ffffff;
+  --color-secondary: #d98a9e;
+  --color-secondary-content: #ffffff;
+  --color-accent: #c9a227;
+  --color-accent-content: #ffffff;
+  --color-neutral: #3a2e2a;
+  --color-neutral-content: #f7f0e6;
+  --radius-selector: 1rem;
+  --radius-field: 1rem;
+  --radius-box: 1.5rem;
+}
+
+/* ثيم daisyUI الليلي */
+@plugin "daisyui/theme" {
+  name: "hadiya-dark";
+  color-scheme: dark;
+  --color-base-100: #1e1e1e;
+  --color-base-200: #121212;
+  --color-base-300: #2c2c2c;
+  --color-base-content: #f1f1f1;
+  --color-primary: #d98a9e;
+  --color-primary-content: #ffffff;
+  --color-secondary: #e2a0b1;
+  --color-secondary-content: #ffffff;
+  --color-accent: #d4af37;
+  --color-accent-content: #ffffff;
+  --color-neutral: #f1f1f1;
+  --color-neutral-content: #121212;
+  --radius-selector: 1rem;
+  --radius-field: 1rem;
+  --radius-box: 1.5rem;
+}
+
+@theme {
+  --color-beige: #f7f0e6;
+  --color-beige-dark: #efe3d0;
+  --color-rose: #d98a9e;
+  --color-rose-dark: #c96f7f;
+  --color-gold: #c9a227;
+  --color-ink: #3a2e2a;
+  --color-muted: #7a6a62;
+
+  --font-cairo: "Cairo", "Tajawal", sans-serif;
+  --font-tajawal: "Tajawal", "Cairo", sans-serif;
+}
+
+body {
+  background-color: var(--color-beige);
+  color: var(--color-ink);
+  font-family: var(--font-cairo);
+}
+
+/* الوضع الليلي: نقلب قيم الألوان نفسها، فكل الصفحات تتظلم من غير ما نلمسها */
+.dark {
+  color-scheme: dark;
+  --color-beige: #121212;
+  --color-beige-dark: #2c2c2c;
+  --color-rose: #e2a0b1;
+  --color-rose-dark: #d98a9e;
+  --color-gold: #d4af37;
+  --color-ink: #f1f1f1;
+  --color-muted: #a3a3a3;
+}
+
+/* الأسطح البيضاء (كروت وخانات إدخال) تبقى غامقة في الوضع الليلي */
+.dark .bg-white,
+.dark .bg-white\/60,
+.dark .bg-white\/70,
+.dark .bg-white\/80 {
+  background-color: rgb(30 30 30 / 0.9);
+}
+/* سهم اليد على كل الزراير */
+button:not(:disabled) {
+  cursor: pointer;
+}

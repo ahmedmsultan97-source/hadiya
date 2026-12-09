@@ -1,0 +1,257 @@
+import { useEffect, useState } from "react";
+import { products } from "../data/products";
+import { averageRating, starsText } from "../data/reviews";
+
+export default function Product({
+  product,
+  onBack,
+  onSelectProduct,
+  onAddToCart,
+  wishlist,
+  onToggleWishlist,
+  reviews,
+  onAddReview,
+  t,
+  lang,
+}) {
+  const P = t.product;
+  const cur = t.shop.currency;
+  const pName = (x) => (lang === "en" ? x.nameEn || x.name : x.name);
+  const pDesc = (x) => (lang === "en" ? x.descEn || x.desc : x.desc);
+  const [reviewName, setReviewName] = useState("");
+  const [reviewRating, setReviewRating] = useState(5);
+  const [reviewText, setReviewText] = useState("");
+  const [qty, setQty] = useState(1);
+  const [withWrap, setWithWrap] = useState(false);
+  const [cardText, setCardText] = useState("");
+  const [added, setAdded] = useState(false);
+
+  // كل ما يفتح منتج جديد نرجّع الاختيارات لبدايتها
+  useEffect(() => {
+    setQty(1);
+    setWithWrap(false);
+    setCardText("");
+    setAdded(false);
+  }, [product]);
+
+  if (!product) return null;
+
+  const wrapPrice = 50;
+  const total = product.price * qty + (withWrap ? wrapPrice : 0);
+  const related = products.filter(
+    (p) => p.category === product.category && p.id !== product.id,
+  );
+
+  return (
+    <main className="mx-auto max-w-6xl px-4 py-12">
+      <button
+        type="button"
+        onClick={onBack}
+        className="font-bold text-rose-dark hover:underline"
+      >
+        {P.back}
+      </button>
+
+      <div className="mt-6 grid gap-8 md:grid-cols-2">
+        {/* صورة المنتج */}
+        <div className="flex items-center justify-center rounded-3xl bg-white/80 py-16 text-9xl shadow-sm ring-1 ring-beige-dark">
+          {product.emoji}
+        </div>
+
+        {/* التفاصيل */}
+        <div>
+          <span className="rounded-full bg-beige-dark px-3 py-1 text-sm font-semibold text-muted">
+            {t.categories[product.category] || product.category}
+          </span>
+          <h1 className="mt-3 text-4xl font-black">{pName(product)}</h1>
+          <p className="mt-4 text-lg leading-relaxed text-muted">
+            {pDesc(product)}
+          </p>
+          {(reviews[product.id] || []).length > 0 && (
+            <p className="mt-3 font-semibold">
+              {starsText(averageRating(reviews[product.id]))}{" "}
+              <span className="text-muted">
+                {P.avgText(
+                  averageRating(reviews[product.id]).toFixed(1),
+                  (reviews[product.id] || []).length,
+                )}
+              </span>
+            </p>
+          )}
+          <p className="mt-5 text-3xl font-black text-rose-dark">
+            {product.price} {cur}
+          </p>
+
+          {/* الكمية */}
+          <div className="mt-6 flex items-center gap-4">
+            <span className="font-bold">{P.qty}</span>
+            <div className="flex items-center gap-3 rounded-full bg-white/80 px-3 py-1.5 ring-1 ring-beige-dark">
+              <button
+                type="button"
+                onClick={() => setQty((q) => Math.max(1, q - 1))}
+                className="text-xl font-black text-rose-dark"
+              >
+                −
+              </button>
+              <span className="min-w-6 text-center font-black">{qty}</span>
+              <button
+                type="button"
+                onClick={() => setQty((q) => q + 1)}
+                className="text-xl font-black text-rose-dark"
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          {/* تغليف وكارت */}
+          <label className="mt-6 flex cursor-pointer items-center gap-3 font-semibold">
+            <input
+              type="checkbox"
+              checked={withWrap}
+              onChange={(e) => setWithWrap(e.target.checked)}
+              className="h-5 w-5 accent-rose-dark"
+            />
+            {P.wrap(wrapPrice)}
+          </label>
+          <textarea
+            value={cardText}
+            onChange={(e) => setCardText(e.target.value)}
+            placeholder={P.cardPh}
+            rows={2}
+            className="mt-4 w-full rounded-2xl bg-white p-4 ring-1 ring-beige-dark outline-none focus:ring-rose"
+          />
+
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              onClick={() => {
+                onAddToCart({
+                  key: `product-${product.id}${withWrap ? "-wrap" : ""}`,
+                  name: product.name + (withWrap ? " + لفة هدية" : ""),
+                  emoji: product.emoji,
+                  price: product.price + (withWrap ? wrapPrice : 0),
+                  qty,
+                });
+                setAdded(true);
+              }}
+              className="btn btn-primary btn-lg rounded-full"
+            >
+              {added ? P.added : P.addToCart}
+            </button>
+            <span className="text-xl font-black">
+              {P.total}: {total} {cur}
+            </span>
+            <button
+              type="button"
+              onClick={() => onToggleWishlist(product)}
+              className="rounded-full bg-white px-5 py-3 font-bold text-rose-dark ring-1 ring-rose-dark transition hover:bg-beige"
+            >
+              {wishlist.includes(product.id) ? P.inFav : P.addFav}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* التقييمات */}
+      <section className="mt-16">
+        <h2 className="text-2xl font-extrabold">{P.reviewsTitle}</h2>
+        {(reviews[product.id] || []).length === 0 ? (
+          <p className="mt-4 text-muted">{P.noReviews}</p>
+        ) : (
+          <div className="mt-6 space-y-4">
+            {(reviews[product.id] || []).map((review, i) => (
+              <article
+                key={i}
+                className="rounded-3xl bg-white/80 p-5 shadow-sm ring-1 ring-beige-dark"
+              >
+                <p className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-extrabold">{review.name}</span>
+                  <span>{starsText(review.rating)}</span>
+                </p>
+                <p className="mt-2 leading-relaxed text-muted">{review.text}</p>
+                <p className="mt-1 text-sm text-muted">{review.date}</p>
+              </article>
+            ))}
+          </div>
+        )}
+
+        <form
+          className="mt-8 space-y-4 rounded-3xl bg-white/70 p-6 shadow-sm ring-1 ring-beige-dark"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (!reviewName.trim() || !reviewText.trim()) return;
+            onAddReview(product.id, {
+              name: reviewName.trim(),
+              rating: reviewRating,
+              text: reviewText.trim(),
+              date: new Date().toLocaleDateString("ar-EG"),
+            });
+            setReviewName("");
+            setReviewRating(5);
+            setReviewText("");
+          }}
+        >
+          <h3 className="text-xl font-extrabold">{P.writeReview}</h3>
+          <input
+            value={reviewName}
+            onChange={(e) => setReviewName(e.target.value)}
+            placeholder={P.namePh}
+            className="w-full rounded-2xl bg-white p-3.5 ring-1 ring-beige-dark outline-none focus:ring-rose"
+          />
+          <div className="flex items-center gap-2">
+            <span className="font-bold">{P.ratingLabel}</span>
+            {[1, 2, 3, 4, 5].map((n) => (
+              <button
+                key={n}
+                type="button"
+                onClick={() => setReviewRating(n)}
+                className="text-2xl"
+                aria-label={`${n} نجوم`}
+              >
+                {n <= reviewRating ? "⭐" : "☆"}
+              </button>
+            ))}
+          </div>
+          <textarea
+            value={reviewText}
+            onChange={(e) => setReviewText(e.target.value)}
+            placeholder={P.reviewPh}
+            rows={3}
+            className="w-full rounded-2xl bg-white p-4 ring-1 ring-beige-dark outline-none focus:ring-rose"
+          />
+          <button
+            type="submit"
+            disabled={!reviewName.trim() || !reviewText.trim()}
+            className="rounded-full bg-rose-dark px-8 py-3 font-bold text-white transition hover:bg-rose disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            {P.publish}
+          </button>
+        </form>
+      </section>
+
+      {/* منتجات شبهها */}
+      {related.length > 0 && (
+        <section className="mt-16">
+          <h2 className="text-2xl font-extrabold">{P.related}</h2>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 md:grid-cols-3">
+            {related.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => onSelectProduct(p)}
+                className="rounded-3xl bg-white/80 p-6 text-start shadow-sm ring-1 ring-beige-dark transition hover:-translate-y-1"
+              >
+                <p className="text-4xl">{p.emoji}</p>
+                <h3 className="mt-3 text-lg font-extrabold">{pName(p)}</h3>
+                <p className="mt-2 font-black text-rose-dark">
+                  {p.price} {cur}
+                </p>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+    </main>
+  );
+}

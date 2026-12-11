@@ -35,7 +35,7 @@ function load(key, fallback) {
   }
 }
 
-function App() {
+export default function App() {
   const [page, setPage] = useState("home");
   const [lang, setLang] = useState(() => load("hadiya-lang", "ar"));
   const t = ui[lang];
@@ -356,5 +356,3 @@ function App() {
     </div>
   );
 }
-
-export default App;

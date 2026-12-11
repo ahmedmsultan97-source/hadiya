@@ -1,4 +1,5 @@
 import { products } from "../data/products";
+import ProductImage from "../components/ProductImage";
 
 export default function Wishlist({
   wishlist,
@@ -37,16 +38,18 @@ export default function Wishlist({
       <h1 className="text-center text-4xl font-black">{W.title}</h1>
       <div className="mt-10 grid gap-6 sm:grid-cols-2 md:grid-cols-3">
         {items.map((product) => (
-          <article
-            key={product.id}
-            className="flex flex-col rounded-3xl bg-white/80 p-6 shadow-sm ring-1 ring-beige-dark"
-          >
+          <article key={product.id} className="card bg-base-100 p-6 shadow-md">
             <button
               type="button"
               onClick={() => onSelectProduct(product)}
               className="text-start"
             >
-              <p className="text-5xl">{product.emoji}</p>
+              <ProductImage
+                src={product.image}
+                emoji={product.emoji}
+                alt={pName(product)}
+                className="h-48 w-full rounded-2xl"
+              />
               <h3 className="mt-3 text-xl font-extrabold">{pName(product)}</h3>
             </button>
             <p className="mt-3 flex-1 leading-relaxed text-muted">

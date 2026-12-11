@@ -1,3 +1,5 @@
+import Logo from "./Logo";
+
 export default function Navbar({
   onNavigate,
   currentPage,
@@ -8,6 +10,9 @@ export default function Navbar({
   onToggleLang,
   theme,
   onToggleTheme,
+  user = null,
+  isAdmin = false,
+  onLogout,
 }) {
   const links = [
     { label: t.nav.home, page: "home" },
@@ -15,7 +20,10 @@ export default function Navbar({
     { label: t.nav.shop, page: "shop" },
     { label: t.nav.wishlist, page: "wishlist" },
     { label: t.nav.account, page: "account" },
+    { label: t.nav.track, page: "track" },
+    { label: lang === "ar" ? "من نحن" : "About", page: "about" },
     { label: t.nav.cart, page: "cart" },
+    ...(isAdmin ? [{ label: t.nav.admin, page: "admin" }] : []),
   ];
 
   const handle = (link) => (e) => {
@@ -50,8 +58,10 @@ export default function Navbar({
           }}
           className="text-3xl font-black text-rose-dark"
         >
-          {lang === "ar" ? "هديّة" : "Hadiya"}{" "}
-          <span className="text-gold">🎁</span>
+          <span className="flex items-center gap-2">
+            <Logo className="h-9 w-9" />
+            {lang === "ar" ? "هديّة" : "Hadiya"}
+          </span>
         </a>
         <ul className="hidden items-center gap-6 md:flex">
           {links.map((link) => (
@@ -84,6 +94,20 @@ export default function Navbar({
           >
             🌐 {t.nav.langBtn}
           </button>
+          {user && (
+            <>
+              <span className="hidden rounded-full bg-beige-dark px-3.5 py-2 font-bold text-ink lg:block">
+                👋 {user.name}
+              </span>
+              <button
+                type="button"
+                onClick={onLogout}
+                className="rounded-full bg-white px-4 py-2 font-black text-rose-dark ring-1 ring-beige-dark transition hover:ring-rose"
+              >
+                {t.nav.logout}
+              </button>
+            </>
+          )}
           <button
             type="button"
             onClick={() => onNavigate("builder")}

@@ -1,13 +1,53 @@
 import { useState } from "react";
+
 import { couponDiscount } from "../data/coupons";
+
+// نصوص اختيار تاريخ التوصيل
+const DELIVERY_LABELS = {
+  ar: {
+    title: "📅 ميعاد التوصيل",
+    hint: "اطلب دلوقتي واختار يوم المناسبة — هنوصّل الهدية في اليوم اللي تختاره.",
+    date: "يوم التوصيل",
+    slot: "الوقت المناسب",
+    slots: ["صباحًا (10ص – 2م)", "بعد الظهر (2م – 6م)", "مساءً (6م – 10م)"],
+    arrives: (d) => `هيوصلك يوم ${d} 🎁`,
+  },
+  en: {
+    title: "📅 Delivery date",
+    hint: "Order now and pick the occasion day — we will deliver on the day you choose.",
+    date: "Delivery day",
+    slot: "Preferred time",
+    slots: [
+      "Morning (10am – 2pm)",
+      "Afternoon (2pm – 6pm)",
+      "Evening (6pm – 10pm)",
+    ],
+    arrives: (d) => `Arriving on ${d} 🎁`,
+  },
+};
+
+const SLOT_VALUES = [
+  "صباحًا (10ص – 2م)",
+  "بعد الظهر (2م – 6م)",
+  "مساءً (6م – 10م)",
+];
+
+// تاريخ بصيغة yyyy-mm-dd بعد عدد أيام من النهارده
+function dateAfter(days) {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return d.toISOString().slice(0, 10);
+}
 
 export default function Checkout({
   cartItems,
   onPlaceOrder,
   onBackToCart,
+  onTrackOrder,
   coupon,
   t,
   lang,
+  userName = "",
 }) {
   const K = t.checkout;
   const cur = t.shop.currency;
@@ -19,12 +59,15 @@ export default function Checkout({
     "أسيوط",
     "مدينة أخرى",
   ];
+  const L = DELIVERY_LABELS[lang] || DELIVERY_LABELS.ar;
   const [form, setForm] = useState({
-    name: "",
+    name: userName,
     phone: "",
     city: "القاهرة",
     address: "",
     payment: "عند الاستلام",
+    deliveryDate: dateAfter(1),
+    deliverySlot: SLOT_VALUES[0],
   });
   const [orderNumber, setOrderNumber] = useState(null);
 
@@ -56,6 +99,8 @@ export default function Checkout({
       city: form.city,
       address: form.address,
       payment: form.payment,
+      deliveryDate: form.deliveryDate,
+      deliverySlot: form.deliverySlot,
       coupon: coupon ? coupon.code : null,
       discount,
       date: new Date().toLocaleDateString("ar-EG"),
@@ -78,13 +123,32 @@ export default function Checkout({
           <br />
           {K.successText(form.phone)}
           {form.payment === "عند الاستلام" && K.codNote}
+          <br />
+          <span className="font-bold text-rose-dark">
+            {L.arrives(
+              new Date(form.deliveryDate + "T12:00:00").toLocaleDateString(
+                lang === "ar" ? "ar-EG" : "en-GB",
+                { weekday: "long", day: "numeric", month: "long" },
+              ),
+            )}{" "}
+            — {L.slots[SLOT_VALUES.indexOf(form.deliverySlot)]}
+          </span>
         </p>
+        {onTrackOrder && (
+          <button
+            type="button"
+            onClick={() => onTrackOrder(orderNumber)}
+            className="btn btn-primary mt-8 rounded-full"
+          >
+            📦 {t.track.trackBtn}
+          </button>
+        )}
       </main>
     );
   }
 
-  const inputCls =
-    "w-full rounded-2xl bg-white p-3.5 ring-1 ring-beige-dark outline-none focus:ring-rose";
+  const inputCls = "input input-bordered w-full rounded-2xl text-base";
+  const selectCls = "select select-bordered w-full rounded-2xl text-base";
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-12">
@@ -112,7 +176,11 @@ export default function Checkout({
             className={inputCls}
             dir="rtl"
           />
-          <select value={form.city} onChange={set("city")} className={inputCls}>
+          <select
+            value={form.city}
+            onChange={set("city")}
+            className={selectCls}
+          >
             {cityValues.map((c, i) => (
               <option key={c} value={c}>
                 {K.cities[i]}
@@ -126,6 +194,38 @@ export default function Checkout({
             rows={3}
             className={inputCls}
           />
+
+          <div className="card bg-base-100 p-5 shadow-md">
+            <p className="font-extrabold">{L.title}</p>
+            <p className="mt-1 text-sm text-muted">{L.hint}</p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <label className="block">
+                <span className="mb-1.5 block font-bold">{L.date}</span>
+                <input
+                  type="date"
+                  value={form.deliveryDate}
+                  min={dateAfter(1)}
+                  max={dateAfter(60)}
+                  onChange={set("deliveryDate")}
+                  className={inputCls}
+                />
+              </label>
+              <label className="block">
+                <span className="mb-1.5 block font-bold">{L.slot}</span>
+                <select
+                  value={form.deliverySlot}
+                  onChange={set("deliverySlot")}
+                  className={selectCls}
+                >
+                  {SLOT_VALUES.map((slot, i) => (
+                    <option key={slot} value={slot}>
+                      {L.slots[i]}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          </div>
 
           <div className="space-y-2">
             <p className="font-extrabold">{K.paymentLabel}</p>
@@ -142,7 +242,7 @@ export default function Checkout({
                     setForm((prev) => ({ ...prev, payment: method }))
                   }
                   disabled={method.includes("قريبًا")}
-                  className="h-5 w-5 accent-rose-dark"
+                  className="radio radio-primary"
                 />
                 <span className={method.includes("قريبًا") ? "text-muted" : ""}>
                   {method.includes("قريبًا") ? K.cardSoon : K.cod}
@@ -152,7 +252,7 @@ export default function Checkout({
           </div>
         </section>
 
-        <aside className="h-fit rounded-3xl bg-white/80 p-6 shadow-sm ring-1 ring-beige-dark md:col-span-2">
+        <aside className="card h-fit bg-base-100 p-6 shadow-md md:col-span-2">
           <h2 className="text-xl font-extrabold">{K.summary}</h2>
           <ul className="mt-4 space-y-2 text-muted">
             {cartItems.map((item) => (

@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+import ProductImage from "../components/ProductImage";
 import { products } from "../data/products";
+
 import { averageRating, starsText } from "../data/reviews";
 
 export default function Product({
@@ -54,8 +56,13 @@ export default function Product({
 
       <div className="mt-6 grid gap-8 md:grid-cols-2">
         {/* صورة المنتج */}
-        <div className="flex items-center justify-center rounded-3xl bg-white/80 py-16 text-9xl shadow-sm ring-1 ring-beige-dark">
-          {product.emoji}
+        <div className="card overflow-hidden bg-base-100 shadow-md">
+          <ProductImage
+            src={product.image}
+            emoji={product.emoji}
+            alt={pName(product)}
+            className="h-80 w-full md:h-full md:min-h-96"
+          />
         </div>
 
         {/* التفاصيل */}
@@ -110,7 +117,7 @@ export default function Product({
               type="checkbox"
               checked={withWrap}
               onChange={(e) => setWithWrap(e.target.checked)}
-              className="h-5 w-5 accent-rose-dark"
+              className="checkbox checkbox-primary"
             />
             {P.wrap(wrapPrice)}
           </label>
@@ -119,7 +126,7 @@ export default function Product({
             onChange={(e) => setCardText(e.target.value)}
             placeholder={P.cardPh}
             rows={2}
-            className="mt-4 w-full rounded-2xl bg-white p-4 ring-1 ring-beige-dark outline-none focus:ring-rose"
+            className="textarea textarea-bordered mt-4 w-full rounded-2xl text-base"
           />
 
           <div className="mt-6 flex flex-wrap items-center gap-4">
@@ -161,10 +168,7 @@ export default function Product({
         ) : (
           <div className="mt-6 space-y-4">
             {(reviews[product.id] || []).map((review, i) => (
-              <article
-                key={i}
-                className="rounded-3xl bg-white/80 p-5 shadow-sm ring-1 ring-beige-dark"
-              >
+              <article key={i} className="card bg-base-100 p-5 shadow-md">
                 <p className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-extrabold">{review.name}</span>
                   <span>{starsText(review.rating)}</span>
@@ -177,7 +181,7 @@ export default function Product({
         )}
 
         <form
-          className="mt-8 space-y-4 rounded-3xl bg-white/70 p-6 shadow-sm ring-1 ring-beige-dark"
+          className="mt-8 space-y-4 card bg-base-100 p-6 shadow-md"
           onSubmit={(e) => {
             e.preventDefault();
             if (!reviewName.trim() || !reviewText.trim()) return;
@@ -197,7 +201,7 @@ export default function Product({
             value={reviewName}
             onChange={(e) => setReviewName(e.target.value)}
             placeholder={P.namePh}
-            className="w-full rounded-2xl bg-white p-3.5 ring-1 ring-beige-dark outline-none focus:ring-rose"
+            className="input input-bordered w-full rounded-2xl"
           />
           <div className="flex items-center gap-2">
             <span className="font-bold">{P.ratingLabel}</span>
@@ -218,7 +222,7 @@ export default function Product({
             onChange={(e) => setReviewText(e.target.value)}
             placeholder={P.reviewPh}
             rows={3}
-            className="w-full rounded-2xl bg-white p-4 ring-1 ring-beige-dark outline-none focus:ring-rose"
+            className="textarea textarea-bordered w-full rounded-2xl text-base"
           />
           <button
             type="submit"
@@ -240,9 +244,14 @@ export default function Product({
                 key={p.id}
                 type="button"
                 onClick={() => onSelectProduct(p)}
-                className="rounded-3xl bg-white/80 p-6 text-start shadow-sm ring-1 ring-beige-dark transition hover:-translate-y-1"
+                className="card bg-base-100 p-6 text-start shadow-md transition hover:-translate-y-1"
               >
-                <p className="text-4xl">{p.emoji}</p>
+                <ProductImage
+                  src={p.image}
+                  emoji={p.emoji}
+                  alt={pName(p)}
+                  className="h-36 w-full rounded-2xl"
+                />
                 <h3 className="mt-3 text-lg font-extrabold">{pName(p)}</h3>
                 <p className="mt-2 font-black text-rose-dark">
                   {p.price} {cur}

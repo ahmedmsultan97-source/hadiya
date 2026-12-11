@@ -60,10 +60,20 @@
   --font-tajawal: "Tajawal", "Cairo", sans-serif;
 }
 
+/* الوضع العادي فاتح دايمًا — نمنع المتصفح يظلّم الموقع من نفسه على الموبايل */
+:root {
+  color-scheme: light;
+}
+
 body {
   background-color: var(--color-beige);
   color: var(--color-ink);
   font-family: var(--font-cairo);
+}
+
+/* سهم اليد على كل الزراير */
+button:not(:disabled) {
+  cursor: pointer;
 }
 
 /* الوضع الليلي: نقلب قيم الألوان نفسها، فكل الصفحات تتظلم من غير ما نلمسها */
@@ -84,8 +94,4 @@ body {
 .dark .bg-white\/70,
 .dark .bg-white\/80 {
   background-color: rgb(30 30 30 / 0.9);
-}
-/* سهم اليد على كل الزراير */
-button:not(:disabled) {
-  cursor: pointer;
 }

@@ -1,4 +1,5 @@
 import { boxes } from "../data/boxes";
+import ProductImage from "../components/ProductImage";
 
 const occasionKeys = [
   "عيد ميلاد",
@@ -11,6 +12,130 @@ const occasionKeys = [
   "مولود جديد",
 ];
 const stepNums = ["١", "٢", "٣"];
+
+// آراء عملاء وأسئلة شائعة — محتوى تجريبي للعرض
+const TESTIMONIALS = {
+  ar: [
+    {
+      name: "سارة م.",
+      occasion: "بوكس عيد ميلاد",
+      stars: 5,
+      text: "ركّبت بوكس لصاحبتي في دقيقتين، ووصل متغلف بشكل شيك جدًا والكارت كان لمسة حلوة أوي. أكيد هطلب تاني!",
+    },
+    {
+      name: "محمود ع.",
+      occasion: "بوكس عيد الأم",
+      stars: 5,
+      text: "كنت محتار أجيب إيه لماما، البنّاء اقترح بوكس مناسب لميزانيتي بالظبط ووصل في ميعاده. شكرًا هديّة.",
+    },
+    {
+      name: "نورهان س.",
+      occasion: "بوكس خطوبة",
+      stars: 4,
+      text: "التغليف والورد كانوا أجمل من الصور، والتوصيل كان سريع. تجربة مريحة من أولها لآخرها.",
+    },
+  ],
+  en: [
+    {
+      name: "Sara M.",
+      occasion: "Birthday Box",
+      stars: 5,
+      text: "Built a box for my friend in two minutes. It arrived beautifully wrapped and the card was such a sweet touch. Definitely ordering again!",
+    },
+    {
+      name: "Mahmoud A.",
+      occasion: "Mother's Day Box",
+      stars: 5,
+      text: "I had no idea what to get my mom. The builder suggested a box that fit my budget exactly, and it arrived on time. Thank you, Hadiya.",
+    },
+    {
+      name: "Nourhan S.",
+      occasion: "Engagement Box",
+      stars: 4,
+      text: "The wrapping and flowers were even prettier than the photos, and delivery was fast. A smooth experience start to finish.",
+    },
+  ],
+};
+
+const FAQ = {
+  ar: [
+    {
+      q: "التوصيل بياخد وقت قد إيه؟",
+      a: "داخل القاهرة والجيزة من يوم ليومين عمل، وباقي المحافظات من يومين لأربعة. والتوصيل مجاني للطلبات من 1000 ج فأكتر.",
+    },
+    {
+      q: "إيه طرق الدفع المتاحة؟",
+      a: "الدفع عند الاستلام متاح دلوقتي، والدفع بالبطاقة البنكية جاي قريبًا.",
+    },
+    {
+      q: "أقدر أبدّل قطعة في البوكس؟",
+      a: "أيوه — وانت بتركّب هديتك تقدر تشيل أي قطعة من البوكس المقترح، والسعر بيتحسب فورًا قبل ما تأكد الطلب.",
+    },
+    {
+      q: "ممكن أبعت الهدية من غير ما اسمي يظهر؟",
+      a: "أيوه، اكتب في رسالة الكارت اللي تحبه بس، وإحنا مش بنكتب اسم المُرسل على البوكس.",
+    },
+    {
+      q: "لو الهدية وصلت فيها مشكلة؟",
+      a: "كلمنا واتساب خلال 48 ساعة من الاستلام وهنبدّل القطعة التالفة أو نرجّع قيمتها.",
+    },
+  ],
+  en: [
+    {
+      q: "How long does delivery take?",
+      a: "1–2 business days in Cairo and Giza, 2–4 days for other governorates. Delivery is free on orders of 1000 EGP or more.",
+    },
+    {
+      q: "What payment methods are available?",
+      a: "Cash on delivery is available now; bank card payment is coming soon.",
+    },
+    {
+      q: "Can I swap an item in the box?",
+      a: "Yes — while building your gift you can remove any item from the suggested box, and the price updates instantly before you confirm.",
+    },
+    {
+      q: "Can I send a gift anonymously?",
+      a: "Yes. Write whatever you like in the card message — we never put the sender name on the box.",
+    },
+    {
+      q: "What if something arrives damaged?",
+      a: "Message us on WhatsApp within 48 hours of delivery and we will replace the damaged item or refund its value.",
+    },
+  ],
+};
+
+const SECTION_TITLES = {
+  ar: { testimonials: "عملاؤنا بيقولوا إيه؟ 💬", faq: "أسئلة شائعة ❓" },
+  en: {
+    testimonials: "What our customers say 💬",
+    faq: "Frequently Asked Questions ❓",
+  },
+};
+
+// صور بوكسات وصلت لعملائنا — صور تجريبية للعرض
+const GALLERY = {
+  ar: [
+    { image: "/images/g1.jpg", caption: "بوكس عيد ميلاد — القاهرة" },
+    { image: "/images/g2.jpg", caption: "هدية خطوبة — الجيزة" },
+    { image: "/images/g3.jpg", caption: "بوكس عيد الأم — الإسكندرية" },
+    { image: "/images/g4.jpg", caption: "بوكس تخرج — المنصورة" },
+    { image: "/images/g5.jpg", caption: "هدية عيد الحب — القاهرة" },
+    { image: "/images/g6.jpg", caption: "بوكس مولود جديد — طنطا" },
+  ],
+  en: [
+    { image: "/images/g1.jpg", caption: "Birthday Box — Cairo" },
+    { image: "/images/g2.jpg", caption: "Engagement Gift — Giza" },
+    { image: "/images/g3.jpg", caption: "Mother's Day Box — Alexandria" },
+    { image: "/images/g4.jpg", caption: "Graduation Box — Mansoura" },
+    { image: "/images/g5.jpg", caption: "Valentine's Gift — Cairo" },
+    { image: "/images/g6.jpg", caption: "New Baby Box — Tanta" },
+  ],
+};
+
+const GALLERY_TITLE = {
+  ar: "📸 بوكسات وصلت لأصحابها",
+  en: "📸 Boxes that reached their people",
+};
 
 export default function Home({ onStartBuilder, onAddToCart, t, lang }) {
   const h = t.home;
@@ -87,7 +212,12 @@ export default function Home({ onStartBuilder, onAddToCart, t, lang }) {
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {boxes.map((box) => (
             <article key={box.id} className="card bg-base-100 p-6 shadow-md">
-              <p className="text-4xl">{box.emoji}</p>
+              <ProductImage
+                src={box.image}
+                emoji={box.emoji}
+                alt={lang === "en" ? box.nameEn : box.name}
+                className="h-48 w-full rounded-2xl"
+              />
               <h3 className="mt-3 text-xl font-extrabold">
                 {lang === "en" ? box.nameEn : box.name}
               </h3>
@@ -100,9 +230,7 @@ export default function Home({ onStartBuilder, onAddToCart, t, lang }) {
                     key={item.name}
                     className="flex items-center justify-between gap-2"
                   >
-                    <span>
-                      • {lang === "en" ? item.nameEn || item.name : item.name}
-                    </span>
+                    <span>• {item.name}</span>
                     <span className="font-semibold text-ink">
                       {item.price} {currency}
                     </span>
@@ -147,6 +275,82 @@ export default function Home({ onStartBuilder, onAddToCart, t, lang }) {
                 <p className="text-4xl">{perk.icon}</p>
                 <h3 className="mt-3 text-xl font-bold">{perk.title}</h3>
                 <p className="mt-2 leading-relaxed text-muted">{perk.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="mx-auto max-w-6xl px-4 py-14">
+        <h2 className="text-center text-3xl font-extrabold">
+          {SECTION_TITLES[lang].testimonials}
+        </h2>
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {TESTIMONIALS[lang].map((item) => (
+            <figure key={item.name} className="card bg-base-100 p-6 shadow-md">
+              <p className="text-lg">
+                {"⭐".repeat(item.stars)}
+                {"☆".repeat(5 - item.stars)}
+              </p>
+              <blockquote className="mt-3 flex-1 leading-relaxed text-muted">
+                “{item.text}”
+              </blockquote>
+              <figcaption className="mt-4 border-t border-beige-dark pt-3">
+                <span className="font-extrabold">{item.name}</span>
+                <span className="ms-2 text-sm font-semibold text-rose-dark">
+                  {item.occasion}
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      {/* Customer gallery */}
+      <section className="bg-beige-dark/50 px-4 py-14">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="text-center text-3xl font-extrabold">
+            {GALLERY_TITLE[lang]}
+          </h2>
+          <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3">
+            {GALLERY[lang].map((item) => (
+              <figure
+                key={item.image}
+                className="group relative overflow-hidden rounded-3xl shadow-md"
+              >
+                <ProductImage
+                  src={item.image}
+                  emoji="🎁"
+                  alt={item.caption}
+                  className="h-56 w-full transition duration-300 group-hover:scale-105 md:h-64"
+                />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/60 to-transparent px-4 pb-3 pt-10 font-bold text-white">
+                  {item.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="bg-beige-dark/50 px-4 py-14">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="text-center text-3xl font-extrabold">
+            {SECTION_TITLES[lang].faq}
+          </h2>
+          <div className="mt-10 space-y-3">
+            {FAQ[lang].map((item) => (
+              <div
+                key={item.q}
+                className="collapse collapse-arrow bg-base-100 shadow-md"
+              >
+                <input type="checkbox" />
+                <div className="collapse-title font-extrabold">{item.q}</div>
+                <div className="collapse-content leading-relaxed text-muted">
+                  <p>{item.a}</p>
+                </div>
               </div>
             ))}
           </div>

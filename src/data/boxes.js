@@ -1,3 +1,4 @@
+// أسعار تجريبية / استرشادية للعرض فقط (Demo data)
 export const boxes = [
   {
     id: 1,
@@ -5,13 +6,16 @@ export const boxes = [
     nameEn: "Birthday Box for a Friend",
     occasion: "عيد ميلاد",
     emoji: "🎂",
+    image: "/images/p01.jpg",
     items: [
       { name: "شمعة معطرة", nameEn: "Scented Candle", price: 110 },
       { name: "مج مميز", nameEn: "Special Mug", price: 180 },
       { name: "شوكولاتة فاخرة", nameEn: "Premium Chocolate", price: 220 },
       { name: "كارت + تغليف", nameEn: "Card + Wrapping", price: 100 },
     ],
-    total: 610,
+    get total() {
+      return this.items.reduce((sum, item) => sum + item.price, 0);
+    },
   },
   {
     id: 2,
@@ -19,6 +23,7 @@ export const boxes = [
     nameEn: "Graduation Box",
     occasion: "تخرج",
     emoji: "🎓",
+    image: "/images/p02.jpg",
     items: [
       { name: "قلم أنيق", nameEn: "Elegant Pen", price: 120 },
       { name: "دفتر جلد", nameEn: "Leather Notebook", price: 340 },
@@ -26,7 +31,9 @@ export const boxes = [
       { name: "شوكولاتة", nameEn: "Chocolate", price: 220 },
       { name: "كارت + تغليف", nameEn: "Card + Wrapping", price: 100 },
     ],
-    total: 960,
+    get total() {
+      return this.items.reduce((sum, item) => sum + item.price, 0);
+    },
   },
   {
     id: 3,
@@ -34,6 +41,7 @@ export const boxes = [
     nameEn: "Mother's Day Box",
     occasion: "عيد الأم",
     emoji: "💐",
+    image: "/images/p03.jpg",
     items: [
       { name: "ورد مجفف", nameEn: "Dried Flowers", price: 150 },
       { name: "كريم عناية", nameEn: "Care Cream", price: 180 },
@@ -41,7 +49,9 @@ export const boxes = [
       { name: "شوكولاتة", nameEn: "Chocolate", price: 220 },
       { name: "كارت + تغليف", nameEn: "Card + Wrapping", price: 100 },
     ],
-    total: 760,
+    get total() {
+      return this.items.reduce((sum, item) => sum + item.price, 0);
+    },
   },
   {
     id: 4,
@@ -49,6 +59,7 @@ export const boxes = [
     nameEn: "Valentine's Box",
     occasion: "عيد الحب",
     emoji: "❤️",
+    image: "/images/p32.jpg",
     items: [
       { name: "وردة محفوظة", nameEn: "Preserved Rose", price: 95 },
       {
@@ -59,7 +70,9 @@ export const boxes = [
       { name: "عطر مسك", nameEn: "Musk Perfume", price: 230 },
       { name: "كارت + تغليف", nameEn: "Card + Wrapping", price: 100 },
     ],
-    total: 745,
+    get total() {
+      return this.items.reduce((sum, item) => sum + item.price, 0);
+    },
   },
   {
     id: 5,
@@ -67,13 +80,16 @@ export const boxes = [
     nameEn: "New Baby Box",
     occasion: "مولود جديد",
     emoji: "👶",
+    image: "/images/p33.jpg",
     items: [
       { name: "دبدوب صغير", nameEn: "Small Teddy Bear", price: 155 },
       { name: "شمعة معطرة", nameEn: "Scented Candle", price: 110 },
       { name: "شوكولاتة بالبندق", nameEn: "Hazelnut Chocolate", price: 160 },
       { name: "كارت + تغليف", nameEn: "Card + Wrapping", price: 100 },
     ],
-    total: 525,
+    get total() {
+      return this.items.reduce((sum, item) => sum + item.price, 0);
+    },
   },
   {
     id: 6,
@@ -81,6 +97,7 @@ export const boxes = [
     nameEn: "Engagement Box",
     occasion: "خطوبة",
     emoji: "💍",
+    image: "/images/p34.jpg",
     items: [
       { name: "سلسلة ذهبية بسيطة", nameEn: "Simple Gold Necklace", price: 210 },
       { name: "عطر صغير", nameEn: "Mini Perfume", price: 199 },
@@ -91,6 +108,10 @@ export const boxes = [
       },
       { name: "كارت + تغليف", nameEn: "Card + Wrapping", price: 100 },
     ],
-    total: 699,
+    get total() {
+      return this.items.reduce((sum, item) => sum + item.price, 0);
+    },
   },
 ];
+
+export default boxes;

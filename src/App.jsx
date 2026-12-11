@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
+import PromoBar from "./components/PromoBar";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import GiftBuilder from "./pages/GiftBuilder";
@@ -9,9 +10,20 @@ import Cart from "./pages/Cart";
 import Checkout from "./pages/Checkout";
 import Account from "./pages/Account";
 import Wishlist from "./pages/Wishlist";
-import Admin from "./pages/Admin";
 import { seedReviews } from "./data/reviews";
 import { ui } from "./i18n";
+import Admin from "./pages/Admin";
+import Login from "./pages/Login";
+import TrackOrder from "./pages/TrackOrder";
+import About from "./pages/About";
+
+// حساب الأدمن الجاهز — بيتزرع أول مرة بس ومحدش يقدر يسجل نفسه أدمن
+const ADMIN_USER = {
+  name: "المسؤول",
+  email: "admin@hadiya.com",
+  password: "admin123",
+  role: "admin",
+};
 
 // قراءة آمنة من localStorage — لو مفيش بيانات أو البيانات بايظة نرجع الافتراضي
 function load(key, fallback) {
@@ -37,18 +49,66 @@ function App() {
       theme === "dark" ? "hadiya-dark" : "hadiya";
   }, [theme]);
 
-  // اللغة واتجاه الصفحة
   useEffect(() => {
     localStorage.setItem("hadiya-lang", JSON.stringify(lang));
     document.documentElement.lang = lang;
     document.documentElement.dir = t.dir;
   }, [lang, t.dir]);
-
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [cartItems, setCartItems] = useState(() => load("hadiya-cart", []));
   const [orders, setOrders] = useState(() => load("hadiya-orders", []));
+
   const [wishlist, setWishlist] = useState(() => load("hadiya-wishlist", []));
+
+  const toggleWishlist = (product) => {
+    setWishlist((prev) =>
+      prev.includes(product.id)
+        ? prev.filter((id) => id !== product.id)
+        : [...prev, product.id],
+    );
+  };
+
   const [coupon, setCoupon] = useState(null);
+
+  // الحسابات التجريبية — المستخدمين والجلسة في localStorage
+  const [users, setUsers] = useState(() => {
+    const stored = load("hadiya-users", []);
+    return stored.some((u) => u.role === "admin")
+      ? stored
+      : [ADMIN_USER, ...stored];
+  });
+  const [session, setSession] = useState(() => load("hadiya-session", null));
+  useEffect(() => {
+    localStorage.setItem("hadiya-users", JSON.stringify(users));
+  }, [users]);
+  useEffect(() => {
+    localStorage.setItem("hadiya-session", JSON.stringify(session));
+  }, [session]);
+  const currentUser = users.find((u) => u.email === session) || null;
+  const isAdmin = currentUser?.role === "admin";
+
+  const login = (email, password) => {
+    const u = users.find((x) => x.email === email.trim().toLowerCase());
+    if (!u || u.password !== password) return "wrong";
+    setSession(u.email);
+    return null;
+  };
+
+  const register = (name, email, password) => {
+    const e = email.trim().toLowerCase();
+    if (users.some((x) => x.email === e)) return "exists";
+    setUsers((prev) => [
+      ...prev,
+      { name: name.trim(), email: e, password, role: "user" },
+    ]);
+    setSession(e);
+    return null;
+  };
+
+  const logout = () => {
+    setSession(null);
+    setPage("home");
+  };
   const [reviews, setReviews] = useState(() =>
     load("hadiya-reviews", seedReviews),
   );
@@ -67,23 +127,21 @@ function App() {
     localStorage.setItem("hadiya-reviews", JSON.stringify(reviews));
   }, [reviews]);
 
-  const placeOrder = (order) => {
-    setOrders((prev) => [order, ...prev]);
-    setCartItems([]);
-    setCoupon(null);
-  };
-
   const updateOrderStatus = (number, status) => {
+    // كل تغيير حالة بيتسجل بتوقيته عشان صفحة تتبع الطلب تعرضه
     setOrders((prev) =>
-      prev.map((o) => (o.number === number ? { ...o, status } : o)),
-    );
-  };
-
-  const toggleWishlist = (product) => {
-    setWishlist((prev) =>
-      prev.includes(product.id)
-        ? prev.filter((id) => id !== product.id)
-        : [...prev, product.id],
+      prev.map((o) =>
+        o.number === number && o.status !== status
+          ? {
+              ...o,
+              status,
+              statusHistory: [
+                ...(o.statusHistory || []),
+                { status, at: new Date().toISOString() },
+              ],
+            }
+          : o,
+      ),
     );
   };
 
@@ -92,6 +150,26 @@ function App() {
       ...prev,
       [productId]: [review, ...(prev[productId] || [])],
     }));
+  };
+
+  const placeOrder = (order) => {
+    setOrders((prev) => [
+      {
+        ...order,
+        userEmail: currentUser?.email || "",
+        statusHistory: [{ status: order.status, at: new Date().toISOString() }],
+      },
+      ...prev,
+    ]);
+    setCartItems([]);
+    setCoupon(null);
+  };
+
+  // رقم طلب جاي من «حسابي» أو من تأكيد الطلب — صفحة التتبع تعرضه على طول
+  const [trackPrefill, setTrackPrefill] = useState(null);
+  const goTrack = (number) => {
+    setTrackPrefill(number ?? null);
+    go("track");
   };
 
   const go = (next) => {
@@ -134,8 +212,31 @@ function App() {
 
   const cartCount = cartItems.reduce((sum, item) => sum + item.qty, 0);
 
+  // بوابة الدخول: محدش يتصفح الموقع من غير حساب
+  if (!currentUser) {
+    return (
+      <Login
+        t={t}
+        lang={lang}
+        onLogin={login}
+        onRegister={register}
+        onToggleLang={() => setLang((l) => (l === "ar" ? "en" : "ar"))}
+        theme={theme}
+        onToggleTheme={() =>
+          setTheme((th) => (th === "dark" ? "light" : "dark"))
+        }
+      />
+    );
+  }
+
+  // اليوزر العادي يشوف طلباته بس — الأدمن يشوف الكل
+  const visibleOrders = isAdmin
+    ? orders
+    : orders.filter((o) => o.userEmail === currentUser.email);
+
   return (
     <div className="min-h-screen bg-beige font-cairo text-ink">
+      <PromoBar lang={lang} onNavigate={go} />
       <Navbar
         onNavigate={go}
         currentPage={page}
@@ -148,6 +249,9 @@ function App() {
         onToggleTheme={() =>
           setTheme((th) => (th === "dark" ? "light" : "dark"))
         }
+        user={currentUser}
+        isAdmin={isAdmin}
+        onLogout={logout}
       />
       {page === "home" && (
         <Home
@@ -213,15 +317,34 @@ function App() {
           cartItems={cartItems}
           onPlaceOrder={placeOrder}
           onBackToCart={() => go("cart")}
+          onTrackOrder={goTrack}
           coupon={coupon}
+          t={t}
+          lang={lang}
+          userName={currentUser.name}
+        />
+      )}
+      {page === "account" && (
+        <Account
+          orders={visibleOrders}
+          onGoShop={() => go("shop")}
+          onTrack={goTrack}
+          t={t}
+        />
+      )}
+      {page === "track" && (
+        <TrackOrder
+          orders={visibleOrders}
+          initialNumber={trackPrefill}
+          onTrackAgain={() => setTrackPrefill(null)}
           t={t}
           lang={lang}
         />
       )}
-      {page === "account" && (
-        <Account orders={orders} onGoShop={() => go("shop")} t={t} />
+      {page === "about" && (
+        <About lang={lang} onStartBuilder={() => go("builder")} />
       )}
-      {page === "admin" && (
+      {page === "admin" && isAdmin && (
         <Admin
           orders={orders}
           reviews={reviews}
@@ -229,7 +352,7 @@ function App() {
           t={t}
         />
       )}
-      <Footer onNavigate={go} t={t} lang={lang} />{" "}
+      <Footer onNavigate={go} t={t} lang={lang} isAdmin={isAdmin} />
     </div>
   );
 }

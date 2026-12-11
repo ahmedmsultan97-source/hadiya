@@ -1,11 +1,21 @@
-export default function Account({ orders, onGoShop, t }) {
+// عرض تاريخ التوصيل المختار لو موجود في الطلب
+function deliveryText(order) {
+  if (!order.deliveryDate) return "";
+  const d = new Date(order.deliveryDate + "T12:00:00").toLocaleDateString(
+    "ar-EG",
+    { weekday: "long", day: "numeric", month: "long" },
+  );
+  return `📅 التوصيل: ${d}${order.deliverySlot ? ` — ${order.deliverySlot}` : ""}`;
+}
+
+export default function Account({ orders, onGoShop, onTrack, t }) {
   const A = t.account;
   const cur = t.shop.currency;
   return (
     <main className="mx-auto max-w-4xl px-4 py-12">
       <h1 className="text-center text-4xl font-black">{A.title}</h1>
 
-      <section className="mt-10 rounded-3xl bg-white/80 p-6 text-center shadow-sm ring-1 ring-beige-dark">
+      <section className="mt-10 card bg-base-100 p-6 text-center shadow-md">
         <p className="text-5xl">🎁</p>
         <h2 className="mt-3 text-2xl font-extrabold">{A.welcome}</h2>
         <p className="mt-2 text-muted">{A.demoNote}</p>
@@ -14,7 +24,7 @@ export default function Account({ orders, onGoShop, t }) {
       <h2 className="mt-12 text-2xl font-extrabold">{A.ordersTitle}</h2>
 
       {orders.length === 0 ? (
-        <div className="mt-6 rounded-3xl bg-white/70 p-10 text-center shadow-sm ring-1 ring-beige-dark">
+        <div className="mt-6 card bg-base-100 p-10 text-center shadow-md">
           <p className="text-muted">{A.empty}</p>
           <button
             type="button"
@@ -29,7 +39,7 @@ export default function Account({ orders, onGoShop, t }) {
           {orders.map((order) => (
             <article
               key={order.number}
-              className="rounded-3xl bg-white/80 p-6 shadow-sm ring-1 ring-beige-dark"
+              className="card bg-base-100 p-6 shadow-md"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h3 className="text-lg font-black">
@@ -41,6 +51,12 @@ export default function Account({ orders, onGoShop, t }) {
               </div>
               <p className="mt-1 text-sm text-muted">
                 {order.date} • {order.city} • {A.payment}: {order.payment}
+                {deliveryText(order) && (
+                  <>
+                    <br />
+                    {deliveryText(order)}
+                  </>
+                )}
               </p>
               <ul className="mt-4 space-y-1.5 text-muted">
                 {order.items.map((item) => (
@@ -60,6 +76,15 @@ export default function Account({ orders, onGoShop, t }) {
                   {order.total} {cur}
                 </span>
               </p>
+              {onTrack && (
+                <button
+                  type="button"
+                  onClick={() => onTrack(order.number)}
+                  className="btn btn-outline mt-4 rounded-full"
+                >
+                  📦 {t.track.trackBtn}
+                </button>
+              )}
             </article>
           ))}
         </div>

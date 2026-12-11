@@ -2,6 +2,16 @@ import { products } from "../data/products";
 
 const STATUSES = ["جديد — بيتم تجهيزه", "تم الشحن", "تم التوصيل", "ملغي"];
 
+// عرض تاريخ التوصيل المختار لو موجود في الطلب
+function deliveryText(order) {
+  if (!order.deliveryDate) return "";
+  const d = new Date(order.deliveryDate + "T12:00:00").toLocaleDateString(
+    "ar-EG",
+    { weekday: "long", day: "numeric", month: "long" },
+  );
+  return `📅 التوصيل: ${d}${order.deliverySlot ? ` — ${order.deliverySlot}` : ""}`;
+}
+
 export default function Admin({ orders, reviews, onUpdateOrderStatus, t }) {
   const D = t.admin;
   const cur = t.shop.currency;
@@ -37,7 +47,7 @@ export default function Admin({ orders, reviews, onUpdateOrderStatus, t }) {
 
       <h2 className="mt-12 text-2xl font-extrabold">{D.ordersTitle}</h2>
       {orders.length === 0 ? (
-        <p className="card bg-base-100 p-8 text-center text-muted shadow-md">
+        <p className="mt-6 card bg-base-100 p-8 text-center text-muted shadow-md">
           {D.empty}
         </p>
       ) : (
@@ -56,7 +66,7 @@ export default function Admin({ orders, reviews, onUpdateOrderStatus, t }) {
                   onChange={(e) =>
                     onUpdateOrderStatus(order.number, e.target.value)
                   }
-                  className="rounded-full bg-beige p-2.5 font-bold ring-1 ring-beige-dark outline-none focus:ring-rose"
+                  className="select select-bordered rounded-full font-bold"
                 >
                   {STATUSES.map((s) => (
                     <option key={s} value={s}>
@@ -70,6 +80,12 @@ export default function Admin({ orders, reviews, onUpdateOrderStatus, t }) {
               </p>
               <p className="mt-1 text-sm text-muted">
                 {order.date} • {D.payment}: {order.payment}
+                {deliveryText(order) && (
+                  <>
+                    <br />
+                    {deliveryText(order)}
+                  </>
+                )}
                 {order.coupon && (
                   <> • {D.coupon(order.coupon, order.discount)}</>
                 )}

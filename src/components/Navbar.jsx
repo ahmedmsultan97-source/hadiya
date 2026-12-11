@@ -53,7 +53,7 @@ export default function Navbar({
 
   return (
     <header className="sticky top-0 z-50 border-b border-beige-dark bg-beige/90 backdrop-blur">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3">
+      <nav className="mx-auto flex w-full max-w-368 items-center justify-between gap-4 px-4 py-3 lg:px-8">
         <a
           href="#"
           onClick={(e) => {
@@ -70,13 +70,13 @@ export default function Navbar({
         </a>
 
         {/* روابط الشاشات الكبيرة */}
-        <ul className="hidden items-center gap-6 lg:flex">
+        <ul className="hidden flex-1 items-center justify-center gap-5 xl:gap-7 lg:flex">
           {links.map((link) => (
             <li key={link.page}>
               <a
                 href="#"
                 onClick={handle(link)}
-                className={`font-semibold transition hover:text-rose-dark ${
+                className={`whitespace-nowrap text-[15px] font-semibold transition hover:text-rose-dark ${
                   link.page === currentPage ? "text-rose-dark" : "text-ink"
                 }`}
               >

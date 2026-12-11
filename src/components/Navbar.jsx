@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Logo from "./Logo";
 
 export default function Navbar({
@@ -14,6 +15,8 @@ export default function Navbar({
   isAdmin = false,
   onLogout,
 }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   const links = [
     { label: t.nav.home, page: "home" },
     { label: t.nav.builder, page: "builder" },
@@ -28,6 +31,7 @@ export default function Navbar({
 
   const handle = (link) => (e) => {
     e.preventDefault();
+    setMenuOpen(false);
     onNavigate(link.page);
   };
 
@@ -49,21 +53,24 @@ export default function Navbar({
 
   return (
     <header className="sticky top-0 z-50 border-b border-beige-dark bg-beige/90 backdrop-blur">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3">
         <a
           href="#"
           onClick={(e) => {
             e.preventDefault();
+            setMenuOpen(false);
             onNavigate("home");
           }}
-          className="text-3xl font-black text-rose-dark"
+          className="shrink-0 text-2xl font-black text-rose-dark md:text-3xl"
         >
           <span className="flex items-center gap-2">
             <Logo className="h-9 w-9" />
             {lang === "ar" ? "هديّة" : "Hadiya"}
           </span>
         </a>
-        <ul className="hidden items-center gap-6 md:flex">
+
+        {/* روابط الشاشات الكبيرة */}
+        <ul className="hidden items-center gap-6 lg:flex">
           {links.map((link) => (
             <li key={link.page}>
               <a
@@ -78,58 +85,89 @@ export default function Navbar({
             </li>
           ))}
         </ul>
-        <div className="flex items-center gap-2">
+
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={onToggleTheme}
             aria-label="الوضع الليلي"
-            className="rounded-full bg-white px-3.5 py-2 text-lg ring-1 ring-beige-dark transition hover:ring-rose"
+            className="rounded-full bg-white px-3 py-1.5 text-base ring-1 ring-beige-dark transition hover:ring-rose"
           >
             {theme === "dark" ? "☀️" : "🌙"}
           </button>
           <button
             type="button"
             onClick={onToggleLang}
-            className="rounded-full bg-white px-4 py-2 font-black text-rose-dark ring-1 ring-rose-dark transition hover:bg-beige"
+            className="rounded-full bg-white px-3.5 py-1.5 font-black text-rose-dark ring-1 ring-rose-dark transition hover:bg-beige"
           >
             🌐 {t.nav.langBtn}
           </button>
           {user && (
             <>
-              <span className="hidden rounded-full bg-beige-dark px-3.5 py-2 font-bold text-ink lg:block">
+              <span className="hidden rounded-full bg-beige-dark px-3.5 py-1.5 font-bold text-ink xl:block">
                 👋 {user.name}
               </span>
               <button
                 type="button"
                 onClick={onLogout}
-                className="rounded-full bg-white px-4 py-2 font-black text-rose-dark ring-1 ring-beige-dark transition hover:ring-rose"
+                className="hidden rounded-full bg-white px-4 py-1.5 font-black text-rose-dark ring-1 ring-beige-dark transition hover:ring-rose lg:block"
               >
                 {t.nav.logout}
               </button>
             </>
           )}
+          {/* زرار القائمة على الموبايل */}
           <button
             type="button"
-            onClick={() => onNavigate("builder")}
-            className="rounded-full bg-rose-dark px-5 py-2 font-bold text-white transition hover:bg-rose md:hidden"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-label={lang === "ar" ? "القائمة" : "Menu"}
+            aria-expanded={menuOpen}
+            className="rounded-full bg-rose-dark px-3.5 py-1.5 text-lg font-black text-white transition hover:bg-rose lg:hidden"
           >
-            {t.nav.builder}
+            {menuOpen ? "✕" : "☰"}
           </button>
         </div>
       </nav>
-      <ul className="flex items-center justify-center gap-5 pb-3 md:hidden">
-        {links.map((link) => (
-          <li key={link.page}>
-            <a
-              href="#"
-              onClick={handle(link)}
-              className="text-sm font-semibold text-ink"
-            >
-              {linkLabel(link)}
-            </a>
-          </li>
-        ))}
-      </ul>
+
+      {/* قائمة الموبايل المنسدلة */}
+      {menuOpen && (
+        <div className="border-t border-beige-dark bg-beige px-4 pb-4 pt-2 lg:hidden">
+          <ul className="grid grid-cols-2 gap-2">
+            {links.map((link) => (
+              <li key={link.page}>
+                <a
+                  href="#"
+                  onClick={handle(link)}
+                  className={`block rounded-2xl px-4 py-3 text-center font-bold ring-1 transition ${
+                    link.page === currentPage
+                      ? "bg-rose-dark text-white ring-rose-dark"
+                      : "bg-white/80 text-ink ring-beige-dark hover:text-rose-dark"
+                  }`}
+                >
+                  {linkLabel(link)}
+                </a>
+              </li>
+            ))}
+          </ul>
+          {user && (
+            <div className="mt-3 flex items-center justify-between gap-2">
+              <span className="rounded-full bg-beige-dark px-3.5 py-2 font-bold text-ink">
+                👋 {user.name}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  onLogout();
+                }}
+                className="rounded-full bg-white px-4 py-2 font-black text-rose-dark ring-1 ring-beige-dark transition hover:ring-rose"
+              >
+                {t.nav.logout}
+              </button>
+            </div>
+          )}
+        </div>
+      )}
     </header>
   );
 }

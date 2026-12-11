@@ -199,7 +199,7 @@ export default function TrackOrder({
                 {!isLast && (
                   <span
                     aria-hidden
-                    className={`absolute start-[19px] top-10 h-[calc(100%-2.5rem)] w-1 rounded ${done ? "bg-rose-dark" : "bg-beige-dark"}`}
+                    className={`absolute inset-s-4.75 top-10 h-[calc(100%-2.5rem)] w-1 rounded ${done ? "bg-rose-dark" : "bg-beige-dark"}`}
                   />
                 )}
                 <span

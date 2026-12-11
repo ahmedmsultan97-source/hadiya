@@ -15,12 +15,15 @@ export default function Product({
   onAddReview,
   t,
   lang,
+  userName = "",
 }) {
   const P = t.product;
   const cur = t.shop.currency;
   const pName = (x) => (lang === "en" ? x.nameEn || x.name : x.name);
   const pDesc = (x) => (lang === "en" ? x.descEn || x.desc : x.desc);
-  const [reviewName, setReviewName] = useState("");
+  const [reviewName, setReviewName] = useState(userName);
+  const [reviewError, setReviewError] = useState("");
+  const [reviewDone, setReviewDone] = useState(false);
   const [reviewRating, setReviewRating] = useState(5);
   const [reviewText, setReviewText] = useState("");
   const [qty, setQty] = useState(1);
@@ -184,16 +187,24 @@ export default function Product({
           className="mt-8 space-y-4 card bg-base-100 p-6 shadow-md"
           onSubmit={(e) => {
             e.preventDefault();
-            if (!reviewName.trim() || !reviewText.trim()) return;
+            if (!reviewName.trim() || !reviewText.trim()) {
+              setReviewError(
+                lang === "ar"
+                  ? "اكتب اسمك ورأيك الأول عشان نقدر ننشر التقييم ✍️"
+                  : "Write your name and review first so we can publish it ✍️",
+              );
+              return;
+            }
+            setReviewError("");
             onAddReview(product.id, {
               name: reviewName.trim(),
               rating: reviewRating,
               text: reviewText.trim(),
               date: new Date().toLocaleDateString("ar-EG"),
             });
-            setReviewName("");
             setReviewRating(5);
             setReviewText("");
+            setReviewDone(true);
           }}
         >
           <h3 className="text-xl font-extrabold">{P.writeReview}</h3>
@@ -224,10 +235,19 @@ export default function Product({
             rows={3}
             className="textarea textarea-bordered w-full rounded-2xl text-base"
           />
+          {reviewError && (
+            <div className="alert alert-error font-bold">{reviewError}</div>
+          )}
+          {reviewDone && !reviewText && (
+            <div className="alert alert-success font-bold">
+              {lang === "ar"
+                ? "اتنشر تقييمك، شكرًا ليك 🎉"
+                : "Your review is published, thank you 🎉"}
+            </div>
+          )}
           <button
             type="submit"
-            disabled={!reviewName.trim() || !reviewText.trim()}
-            className="rounded-full bg-rose-dark px-8 py-3 font-bold text-white transition hover:bg-rose disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-full bg-rose-dark px-8 py-3 font-bold text-white transition hover:bg-rose"
           >
             {P.publish}
           </button>

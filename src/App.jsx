@@ -35,7 +35,7 @@ function load(key, fallback) {
   }
 }
 
-export default function App() {
+function App() {
   const [page, setPage] = useState("home");
   const [lang, setLang] = useState(() => load("hadiya-lang", "ar"));
   const t = ui[lang];
@@ -287,6 +287,7 @@ export default function App() {
           onAddReview={addReview}
           t={t}
           lang={lang}
+          userName={currentUser.name}
         />
       )}
       {page === "wishlist" && (
@@ -356,3 +357,5 @@ export default function App() {
     </div>
   );
 }
+
+export default App;

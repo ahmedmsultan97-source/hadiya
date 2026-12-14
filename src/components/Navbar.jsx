@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Logo from "./Logo";
 
 export default function Navbar({
@@ -16,18 +16,59 @@ export default function Navbar({
   onLogout,
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [cartFlash, setCartFlash] = useState(false);
+  const prevCart = useRef(cartCount);
+  useEffect(() => {
+    if (cartCount > prevCart.current) {
+      setCartFlash(true);
+      const id = setTimeout(() => setCartFlash(false), 950);
+      prevCart.current = cartCount;
+      return () => clearTimeout(id);
+    }
+    prevCart.current = cartCount;
+  }, [cartCount]);
 
-  const links = [
-    { label: t.nav.home, page: "home" },
-    { label: t.nav.builder, page: "builder" },
-    { label: t.nav.shop, page: "shop" },
-    { label: t.nav.wishlist, page: "wishlist" },
-    { label: t.nav.account, page: "account" },
-    { label: t.nav.track, page: "track" },
-    { label: lang === "ar" ? "من نحن" : "About", page: "about" },
-    { label: t.nav.cart, page: "cart" },
-    ...(isAdmin ? [{ label: t.nav.admin, page: "admin" }] : []),
-  ];
+  // الأدمن يشوف لوحة التحكم بس — روابط التسوق للعميل العادي
+  const links = isAdmin
+    ? [
+        { label: t.nav.admin, page: "admin" },
+        {
+          label: lang === "ar" ? "معاينة المتجر" : "Preview shop",
+          page: "shop",
+        },
+        {
+          label: lang === "ar" ? "معاينة الرئيسية" : "Preview home",
+          page: "home",
+        },
+      ]
+    : [
+        { label: t.nav.home, page: "home" },
+        { label: t.nav.builder, page: "builder" },
+        { label: t.nav.shop, page: "shop" },
+        { label: t.nav.wishlist, page: "wishlist" },
+        { label: t.nav.account, page: "account" },
+        { label: t.nav.track, page: "track" },
+        { label: lang === "ar" ? "من نحن" : "About", page: "about" },
+        {
+          label: lang === "ar" ? "كارت إهداء" : "Gift Voucher",
+          page: "voucher",
+        },
+        { label: lang === "ar" ? "للشركات" : "Corporate", page: "corporate" },
+        {
+          label: lang === "ar" ? "هدية جماعية 🎉" : "Group Gift 🎉",
+          page: "group",
+        },
+        {
+          label: lang === "ar" ? "المناسبات 🗓️" : "Occasions 🗓️",
+          page: "occasions",
+        },
+        { label: lang === "ar" ? "عجلة الحظ 🎡" : "Wheel 🎡", page: "wheel" },
+        {
+          label: lang === "ar" ? "شكاوى ومقترحات 💬" : "Feedback 💬",
+          page: "feedback",
+        },
+        { label: t.nav.cart, page: "cart" },
+      ];
 
   const handle = (link) => (e) => {
     e.preventDefault();
@@ -53,7 +94,7 @@ export default function Navbar({
 
   return (
     <header className="sticky top-0 z-50 border-b border-beige-dark bg-beige/90 backdrop-blur">
-      <nav className="mx-auto flex w-full max-w-368 items-center justify-between gap-4 px-4 py-3 lg:px-8">
+      <nav className="mx-auto flex w-full max-w-368 items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-4 lg:px-8">
         <a
           href="#"
           onClick={(e) => {
@@ -61,34 +102,18 @@ export default function Navbar({
             setMenuOpen(false);
             onNavigate("home");
           }}
-          className="shrink-0 text-2xl font-black text-rose-dark md:text-3xl"
+          className="shrink-0 text-xl font-black text-rose-dark sm:text-2xl md:text-3xl"
         >
           <span className="flex items-center gap-2">
-            <Logo className="h-9 w-9" />
+            <Logo className="h-8 w-8 sm:h-9 sm:w-9" />
             {lang === "ar" ? "هديّة" : "Hadiya"}
           </span>
         </a>
 
-        {/* روابط الشاشات الكبيرة */}
-        <ul className="hidden flex-1 items-center justify-center gap-5 xl:gap-7 lg:flex">
-          {links.map((link) => (
-            <li key={link.page}>
-              <a
-                href="#"
-                onClick={handle(link)}
-                className={`whitespace-nowrap text-[15px] font-semibold transition hover:text-rose-dark ${
-                  link.page === currentPage ? "text-rose-dark" : "text-ink"
-                }`}
-              >
-                {linkLabel(link)}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
+            data-no-done
             onClick={onToggleTheme}
             aria-label="الوضع الليلي"
             className="rounded-full bg-white px-3 py-1.5 text-base ring-1 ring-beige-dark transition hover:ring-rose"
@@ -97,28 +122,51 @@ export default function Navbar({
           </button>
           <button
             type="button"
+            data-no-done
             onClick={onToggleLang}
-            className="rounded-full bg-white px-3.5 py-1.5 font-black text-rose-dark ring-1 ring-rose-dark transition hover:bg-beige"
+            className="hidden rounded-full bg-white px-3.5 py-1.5 font-black text-rose-dark ring-1 ring-rose-dark transition hover:bg-beige lg:block"
           >
             🌐 {t.nav.langBtn}
           </button>
           {user && (
             <>
-              <span className="hidden rounded-full bg-beige-dark px-3.5 py-1.5 font-bold text-ink xl:block">
+              <span className="hidden rounded-full bg-beige-dark px-3.5 py-1.5 font-bold text-ink 2xl:block">
                 👋 {user.name}
               </span>
               <button
                 type="button"
+                data-no-done
                 onClick={onLogout}
-                className="hidden rounded-full bg-white px-4 py-1.5 font-black text-rose-dark ring-1 ring-beige-dark transition hover:ring-rose lg:block"
+                className="hidden rounded-full bg-white px-4 py-1.5 font-black text-rose-dark ring-1 ring-rose-dark transition hover:bg-beige sm:block"
               >
                 {t.nav.logout}
               </button>
             </>
           )}
+          {/* زرار السلة على الموبايل مكان زرار اللغة */}
+          {!isAdmin && (
+            <button
+              type="button"
+              data-no-done
+              onClick={() => {
+                setMenuOpen(false);
+                onNavigate("cart");
+              }}
+              aria-label={t.nav.cart}
+              className={`relative rounded-full bg-white px-3 py-1.5 text-lg ring-1 ring-beige-dark transition hover:ring-rose lg:hidden ${cartFlash ? "cart-flash bg-gold/30" : ""}`}
+            >
+              🛒
+              {cartCount > 0 && (
+                <span className="absolute -top-1.5 -inset-e-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-xs font-black text-white">
+                  {cartCount}
+                </span>
+              )}
+            </button>
+          )}
           {/* زرار القائمة على الموبايل */}
           <button
             type="button"
+            data-no-done
             onClick={() => setMenuOpen((open) => !open)}
             aria-label={lang === "ar" ? "القائمة" : "Menu"}
             aria-expanded={menuOpen}
@@ -128,6 +176,23 @@ export default function Navbar({
           </button>
         </div>
       </nav>
+
+      {/* روابط اللاب والشاشات الكبيرة — سطر تاني عشان ما تزحمش زرار الخروج */}
+      <ul className="mx-auto hidden w-full max-w-368 flex-wrap items-center justify-center gap-x-5 gap-y-1 px-4 pb-3 lg:flex lg:px-8">
+        {links.map((link) => (
+          <li key={link.page}>
+            <a
+              href="#"
+              onClick={handle(link)}
+              className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[15px] font-semibold transition hover:text-rose-dark ${
+                link.page === currentPage ? "text-rose-dark" : "text-ink"
+              } ${link.page === "cart" && cartFlash ? "cart-flash bg-gold/30" : ""}`}
+            >
+              {linkLabel(link)}
+            </a>
+          </li>
+        ))}
+      </ul>
 
       {/* قائمة الموبايل المنسدلة */}
       {menuOpen && (
@@ -149,6 +214,14 @@ export default function Navbar({
               </li>
             ))}
           </ul>
+          <button
+            type="button"
+            data-no-done
+            onClick={onToggleLang}
+            className="mt-3 w-full rounded-2xl bg-white/80 px-4 py-3 text-center font-black text-rose-dark ring-1 ring-beige-dark transition hover:ring-rose"
+          >
+            🌐 {t.nav.langBtn}
+          </button>
           {user && (
             <div className="mt-3 flex items-center justify-between gap-2">
               <span className="rounded-full bg-beige-dark px-3.5 py-2 font-bold text-ink">
@@ -156,6 +229,7 @@ export default function Navbar({
               </span>
               <button
                 type="button"
+                data-no-done
                 onClick={() => {
                   setMenuOpen(false);
                   onLogout();

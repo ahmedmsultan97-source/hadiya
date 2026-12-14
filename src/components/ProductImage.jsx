@@ -3,6 +3,7 @@ import { useState } from "react";
 // صورة المنتج الحقيقية — لو الصورة ما اتحملتش لأي سبب نرجع للإيموجي
 export default function ProductImage({ src, emoji, alt = "", className = "" }) {
   const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   if (!src || failed) {
     return (
       <div
@@ -18,8 +19,10 @@ export default function ProductImage({ src, emoji, alt = "", className = "" }) {
       src={src}
       alt={alt}
       loading="lazy"
+      decoding="async"
+      onLoad={() => setLoaded(true)}
       onError={() => setFailed(true)}
-      className={`object-cover ${className}`}
+      className={`object-cover transition-opacity duration-500 ${loaded ? "opacity-100" : "opacity-0"} ${className}`}
     />
   );
 }

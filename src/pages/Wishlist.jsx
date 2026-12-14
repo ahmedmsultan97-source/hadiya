@@ -1,7 +1,7 @@
-import { products } from "../data/products";
 import ProductImage from "../components/ProductImage";
 
 export default function Wishlist({
+  products = [],
   wishlist,
   onToggleWishlist,
   onSelectProduct,
@@ -55,15 +55,15 @@ export default function Wishlist({
             <p className="mt-3 flex-1 leading-relaxed text-muted">
               {pDesc(product)}
             </p>
-            <div className="mt-5 flex items-center justify-between border-t border-beige-dark pt-4">
-              <span className="text-lg font-black text-rose-dark">
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-beige-dark pt-4">
+              <span className="whitespace-nowrap text-lg font-black text-rose-dark">
                 {product.price} {cur}
               </span>
-              <span className="flex gap-2">
+              <span className="flex flex-wrap gap-1.5">
                 <button
                   type="button"
                   onClick={() => onToggleWishlist(product)}
-                  className="rounded-full bg-white px-4 py-2 font-bold text-rose-dark ring-1 ring-rose-dark transition hover:bg-beige"
+                  className="whitespace-nowrap rounded-full bg-white px-3 py-2 text-sm font-bold text-rose-dark ring-1 ring-rose-dark transition hover:bg-beige sm:px-4 sm:text-base"
                 >
                   {W.remove}
                 </button>
@@ -78,7 +78,7 @@ export default function Wishlist({
                       qty: 1,
                     })
                   }
-                  className="rounded-full bg-gold px-5 py-2 font-bold text-white transition hover:opacity-90"
+                  className="whitespace-nowrap rounded-full bg-gold px-3 py-2 text-sm font-bold text-white transition hover:opacity-90 sm:px-5 sm:text-base"
                 >
                   {W.addToCart}
                 </button>

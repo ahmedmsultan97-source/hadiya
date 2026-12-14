@@ -1,5 +1,7 @@
-import { boxes } from "../data/boxes";
 import ProductImage from "../components/ProductImage";
+import DealOfDay from "../components/DealOfDay";
+import BoxPreview3D from "../components/BoxPreview3D";
+import Reveal from "../components/Reveal";
 
 const occasionKeys = [
   "عيد ميلاد",
@@ -57,11 +59,11 @@ const TESTIMONIALS = {
   ],
 };
 
-const FAQ = {
+const faqFor = (freeThreshold) => ({
   ar: [
     {
       q: "التوصيل بياخد وقت قد إيه؟",
-      a: "داخل القاهرة والجيزة من يوم ليومين عمل، وباقي المحافظات من يومين لأربعة. والتوصيل مجاني للطلبات من 1000 ج فأكتر.",
+      a: `داخل القاهرة والجيزة من يوم ليومين عمل، وباقي المحافظات من يومين لأربعة. والتوصيل مجاني للطلبات من ${freeThreshold} ج فأكتر.`,
     },
     {
       q: "إيه طرق الدفع المتاحة؟",
@@ -69,7 +71,7 @@ const FAQ = {
     },
     {
       q: "أقدر أبدّل قطعة في البوكس؟",
-      a: "أيوه — وانت بتركّب هديتك تقدر تشيل أي قطعة من البوكس المقترح، والسعر بيتحسب فورًا قبل ما تأكد الطلب.",
+      a: "أيوه — وانت بتركّب هديتك تقدر تحذف أي قطعة من البوكس المقترح، والسعر بيتحسب فورًا قبل ما تأكد الطلب.",
     },
     {
       q: "ممكن أبعت الهدية من غير ما اسمي يظهر؟",
@@ -83,7 +85,7 @@ const FAQ = {
   en: [
     {
       q: "How long does delivery take?",
-      a: "1–2 business days in Cairo and Giza, 2–4 days for other governorates. Delivery is free on orders of 1000 EGP or more.",
+      a: `1–2 business days in Cairo and Giza, 2–4 days for other governorates. Delivery is free on orders of ${freeThreshold} EGP or more.`,
     },
     {
       q: "What payment methods are available?",
@@ -102,7 +104,7 @@ const FAQ = {
       a: "Message us on WhatsApp within 48 hours of delivery and we will replace the damaged item or refund its value.",
     },
   ],
-};
+});
 
 const SECTION_TITLES = {
   ar: { testimonials: "عملاؤنا بيقولوا إيه؟ 💬", faq: "أسئلة شائعة ❓" },
@@ -137,7 +139,15 @@ const GALLERY_TITLE = {
   en: "📸 Boxes that reached their people",
 };
 
-export default function Home({ onStartBuilder, onAddToCart, t, lang }) {
+export default function Home({
+  onStartBuilder,
+  onAddToCart,
+  t,
+  lang,
+  products,
+  boxes = [],
+  settings,
+}) {
   const h = t.home;
   const currency = t.shop.currency;
 
@@ -155,35 +165,51 @@ export default function Home({ onStartBuilder, onAddToCart, t, lang }) {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <button
             type="button"
+            data-no-done
             onClick={onStartBuilder}
             className="btn btn-primary btn-lg rounded-full"
           >
             {h.buildBtn}
           </button>
-          <a href="#boxes" className="btn btn-outline btn-lg rounded-full">
+          <a
+            href="#boxes"
+            data-no-done
+            className="btn btn-outline btn-lg rounded-full"
+          >
             {h.readyBtn}
           </a>
         </div>
       </section>
 
       {/* How it works */}
-      <section id="builder" className="mx-auto max-w-6xl px-4 py-14">
-        <h2 className="text-center text-3xl font-extrabold">{h.how}</h2>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {h.steps.map((step, i) => (
-            <div
-              key={step.title}
-              className="card bg-base-100 p-6 text-center shadow-md"
-            >
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-rose text-xl font-black text-white">
-                {lang === "ar" ? stepNums[i] : i + 1}
+      <Reveal>
+        <DealOfDay
+          products={products}
+          onAddToCart={onAddToCart}
+          t={t}
+          lang={lang}
+          discountPct={settings?.dealDiscount ?? 25}
+        />
+      </Reveal>
+      <Reveal>
+        <section id="builder" className="mx-auto max-w-6xl px-4 py-14">
+          <h2 className="text-center text-3xl font-extrabold">{h.how}</h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {h.steps.map((step, i) => (
+              <div
+                key={step.title}
+                className="card bg-base-100 p-6 text-center shadow-md"
+              >
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-rose text-xl font-black text-white">
+                  {lang === "ar" ? stepNums[i] : i + 1}
+                </div>
+                <h3 className="mt-4 text-xl font-bold">{step.title}</h3>
+                <p className="mt-2 leading-relaxed text-muted">{step.text}</p>
               </div>
-              <h3 className="mt-4 text-xl font-bold">{step.title}</h3>
-              <p className="mt-2 leading-relaxed text-muted">{step.text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
+      </Reveal>
 
       {/* Occasions */}
       <section className="bg-beige-dark/50 px-4 py-14">
@@ -205,62 +231,68 @@ export default function Home({ onStartBuilder, onAddToCart, t, lang }) {
         </div>
       </section>
 
-      {/* Ready boxes */}
-      <section id="boxes" className="mx-auto max-w-6xl px-4 py-14">
-        <h2 className="text-center text-3xl font-extrabold">{h.boxesTitle}</h2>
-        <p className="mt-2 text-center text-muted">{h.boxesSub}</p>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {boxes.map((box) => (
-            <article key={box.id} className="card bg-base-100 p-6 shadow-md">
-              <ProductImage
-                src={box.image}
-                emoji={box.emoji}
-                alt={lang === "en" ? box.nameEn : box.name}
-                className="h-48 w-full rounded-2xl"
-              />
-              <h3 className="mt-3 text-xl font-extrabold">
-                {lang === "en" ? box.nameEn : box.name}
-              </h3>
-              <span className="mt-2 w-fit rounded-full bg-beige-dark px-3 py-1 text-sm font-semibold text-muted">
-                {t.categories[box.occasion] || box.occasion}
-              </span>
-              <ul className="mt-4 flex-1 space-y-2 text-muted">
-                {box.items.map((item) => (
-                  <li
-                    key={item.name}
-                    className="flex items-center justify-between gap-2"
-                  >
-                    <span>• {item.name}</span>
-                    <span className="font-semibold text-ink">
-                      {item.price} {currency}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-5 flex items-center justify-between border-t border-beige-dark pt-4">
-                <span className="text-lg font-black text-rose-dark">
-                  {box.total} {currency}
+      <Reveal>
+        {/* Ready boxes */}
+        <section id="boxes" className="mx-auto max-w-6xl px-4 py-14">
+          <h2 className="text-center text-3xl font-extrabold">
+            {h.boxesTitle}
+          </h2>
+          <p className="mt-2 text-center text-muted">{h.boxesSub}</p>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {boxes.map((box) => (
+              <article key={box.id} className="card bg-base-100 p-6 shadow-md">
+                <ProductImage
+                  src={box.image}
+                  emoji={box.emoji}
+                  alt={lang === "en" ? box.nameEn : box.name}
+                  className="h-48 w-full rounded-2xl"
+                />
+                <h3 className="mt-3 text-xl font-extrabold">
+                  {lang === "en" ? box.nameEn : box.name}
+                </h3>
+                <span className="mt-2 w-fit rounded-full bg-beige-dark px-3 py-1 text-sm font-semibold text-muted">
+                  {t.categories[box.occasion] || box.occasion}
                 </span>
-                <button
-                  type="button"
-                  onClick={() =>
-                    onAddToCart({
-                      key: `box-${box.id}`,
-                      name: box.name,
-                      emoji: box.emoji,
-                      price: box.total,
-                      qty: 1,
-                    })
-                  }
-                  className="rounded-full bg-gold px-5 py-2 font-bold text-white transition hover:opacity-90"
-                >
-                  {h.addToCart}
-                </button>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+                <ul className="mt-4 flex-1 space-y-2 text-muted">
+                  {box.items.map((item) => (
+                    <li
+                      key={item.name}
+                      className="flex items-center justify-between gap-2"
+                    >
+                      <span>
+                        • {lang === "en" ? item.nameEn || item.name : item.name}
+                      </span>
+                      <span className="whitespace-nowrap font-semibold text-ink">
+                        {item.price} {currency}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-beige-dark pt-4">
+                  <span className="whitespace-nowrap text-lg font-black text-rose-dark">
+                    {box.total} {currency}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onAddToCart({
+                        key: `box-${box.id}`,
+                        name: box.name,
+                        emoji: box.emoji,
+                        price: box.total,
+                        qty: 1,
+                      })
+                    }
+                    className="whitespace-nowrap rounded-full bg-gold px-3 py-2 text-sm font-bold text-white transition hover:opacity-90 sm:px-5 sm:text-base"
+                  >
+                    {h.addToCart}
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      </Reveal>
 
       {/* Why Hadiya */}
       <section className="bg-beige-dark/50 px-4 py-14">
@@ -281,31 +313,40 @@ export default function Home({ onStartBuilder, onAddToCart, t, lang }) {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="mx-auto max-w-6xl px-4 py-14">
-        <h2 className="text-center text-3xl font-extrabold">
-          {SECTION_TITLES[lang].testimonials}
-        </h2>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {TESTIMONIALS[lang].map((item) => (
-            <figure key={item.name} className="card bg-base-100 p-6 shadow-md">
-              <p className="text-lg">
-                {"⭐".repeat(item.stars)}
-                {"☆".repeat(5 - item.stars)}
-              </p>
-              <blockquote className="mt-3 flex-1 leading-relaxed text-muted">
-                “{item.text}”
-              </blockquote>
-              <figcaption className="mt-4 border-t border-beige-dark pt-3">
-                <span className="font-extrabold">{item.name}</span>
-                <span className="ms-2 text-sm font-semibold text-rose-dark">
-                  {item.occasion}
-                </span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
+      <Reveal>
+        <BoxPreview3D lang={lang} />
+      </Reveal>
+
+      <Reveal>
+        {/* Testimonials */}
+        <section className="mx-auto max-w-6xl px-4 py-14">
+          <h2 className="text-center text-3xl font-extrabold">
+            {SECTION_TITLES[lang].testimonials}
+          </h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {TESTIMONIALS[lang].map((item) => (
+              <figure
+                key={item.name}
+                className="card bg-base-100 p-6 shadow-md"
+              >
+                <p className="text-lg">
+                  {"⭐".repeat(item.stars)}
+                  {"☆".repeat(5 - item.stars)}
+                </p>
+                <blockquote className="mt-3 flex-1 leading-relaxed text-muted">
+                  “{item.text}”
+                </blockquote>
+                <figcaption className="mt-4 border-t border-beige-dark pt-3">
+                  <span className="font-extrabold">{item.name}</span>
+                  <span className="ms-2 text-sm font-semibold text-rose-dark">
+                    {item.occasion}
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      </Reveal>
 
       {/* Customer gallery */}
       <section className="bg-beige-dark/50 px-4 py-14">
@@ -334,28 +375,30 @@ export default function Home({ onStartBuilder, onAddToCart, t, lang }) {
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="bg-beige-dark/50 px-4 py-14">
-        <div className="mx-auto max-w-3xl">
-          <h2 className="text-center text-3xl font-extrabold">
-            {SECTION_TITLES[lang].faq}
-          </h2>
-          <div className="mt-10 space-y-3">
-            {FAQ[lang].map((item) => (
-              <div
-                key={item.q}
-                className="collapse collapse-arrow bg-base-100 shadow-md"
-              >
-                <input type="checkbox" />
-                <div className="collapse-title font-extrabold">{item.q}</div>
-                <div className="collapse-content leading-relaxed text-muted">
-                  <p>{item.a}</p>
+      <Reveal>
+        {/* FAQ */}
+        <section className="bg-beige-dark/50 px-4 py-14">
+          <div className="mx-auto max-w-3xl">
+            <h2 className="text-center text-3xl font-extrabold">
+              {SECTION_TITLES[lang].faq}
+            </h2>
+            <div className="mt-10 space-y-3">
+              {faqFor(settings?.freeThreshold ?? 1000)[lang].map((item) => (
+                <div
+                  key={item.q}
+                  className="collapse collapse-arrow bg-base-100 shadow-md"
+                >
+                  <input type="checkbox" />
+                  <div className="collapse-title font-extrabold">{item.q}</div>
+                  <div className="collapse-content leading-relaxed text-muted">
+                    <p>{item.a}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </Reveal>
 
       {/* Final CTA */}
       <section className="px-4 py-16 text-center">
@@ -365,6 +408,7 @@ export default function Home({ onStartBuilder, onAddToCart, t, lang }) {
         <p className="mx-auto mt-3 max-w-lg text-muted">{h.ctaSub}</p>
         <button
           type="button"
+          data-no-done
           onClick={onStartBuilder}
           className="btn btn-primary btn-lg mt-7 rounded-full"
         >

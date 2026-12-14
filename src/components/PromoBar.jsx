@@ -1,20 +1,32 @@
 import { useEffect, useState } from "react";
 
 // شريط عروض أعلى الموقع — رسائل بتلف تلقائيًا، ويتقفل ويتحفظ اختيار القفل
-const MESSAGES = {
-  ar: [
-    "🚚 توصيل مجاني للطلبات من 1000 ج فأكتر",
-    "🎉 خصم 10% بكود HADIYA10 على أول طلب",
+// الرسائل بتتبني من إعدادات الداشبورد: حد التوصيل المجاني، وكود الخصم لو لسه موجود
+function buildMessages(lang, freeThreshold, couponsList) {
+  const welcome = couponsList.find((c) => c.code === "HADIYA10");
+  if (lang === "en") {
+    return [
+      `🚚 Free delivery on orders of ${freeThreshold} EGP or more`,
+      ...(welcome
+        ? [`🎉 ${welcome.labelEn || welcome.label} with code HADIYA10`]
+        : []),
+      "💌 A card with your message and elegant wrapping with every box",
+    ];
+  }
+  return [
+    `🚚 توصيل مجاني للطلبات من ${freeThreshold} ج فأكتر`,
+    ...(welcome ? [`🎉 ${welcome.label} بكود HADIYA10`] : []),
     "💌 كارت برسالتك وتغليف أنيق مع كل بوكس",
-  ],
-  en: [
-    "🚚 Free delivery on orders of 1000 EGP or more",
-    "🎉 10% off your first order with code HADIYA10",
-    "💌 A card with your message and elegant wrapping with every box",
-  ],
-};
+  ];
+}
 
-export default function PromoBar({ lang, onNavigate }) {
+export default function PromoBar({
+  lang,
+  onNavigate,
+  customMessage = "",
+  freeThreshold = 1000,
+  couponsList = [],
+}) {
   const [index, setIndex] = useState(0);
   const [dismissed, setDismissed] = useState(() => {
     try {
@@ -24,7 +36,8 @@ export default function PromoBar({ lang, onNavigate }) {
     }
   });
 
-  const messages = MESSAGES[lang] || MESSAGES.ar;
+  const base = buildMessages(lang, freeThreshold, couponsList);
+  const messages = customMessage ? [customMessage, ...base] : base;
 
   useEffect(() => {
     if (dismissed) return;

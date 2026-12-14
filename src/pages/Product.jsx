@@ -1,10 +1,21 @@
 import { useEffect, useState } from "react";
 import ProductImage from "../components/ProductImage";
-import { products } from "../data/products";
 
 import { averageRating, starsText } from "../data/reviews";
+import CardQr from "../components/CardQr";
+import { encodeMessage } from "../data/cardMessage";
+import { todayISO, formatStoredDate } from "../data/displayValues";
+
+// مستويات التغليف للمنتج الواحد
+const WRAP_TIERS = [
+  { id: "none", price: 0, ar: "من غير تغليف", en: "No wrap" },
+  { id: "classic", price: 50, ar: "🎀 عادي", en: "🎀 Classic" },
+  { id: "luxury", price: 100, ar: "✨ فاخر", en: "✨ Luxury" },
+  { id: "royal", price: 200, ar: "👑 ملكي", en: "👑 Royal" },
+];
 
 export default function Product({
+  products = [],
   product,
   onBack,
   onSelectProduct,
@@ -27,22 +38,21 @@ export default function Product({
   const [reviewRating, setReviewRating] = useState(5);
   const [reviewText, setReviewText] = useState("");
   const [qty, setQty] = useState(1);
-  const [withWrap, setWithWrap] = useState(false);
+  const [wrapTier, setWrapTier] = useState(WRAP_TIERS[0]);
   const [cardText, setCardText] = useState("");
   const [added, setAdded] = useState(false);
 
   // كل ما يفتح منتج جديد نرجّع الاختيارات لبدايتها
   useEffect(() => {
     setQty(1);
-    setWithWrap(false);
+    setWrapTier(WRAP_TIERS[0]);
     setCardText("");
     setAdded(false);
   }, [product]);
 
   if (!product) return null;
 
-  const wrapPrice = 50;
-  const total = product.price * qty + (withWrap ? wrapPrice : 0);
+  const total = product.price * qty + wrapTier.price;
   const related = products.filter(
     (p) => p.category === product.category && p.id !== product.id,
   );
@@ -114,16 +124,29 @@ export default function Product({
             </div>
           </div>
 
-          {/* تغليف وكارت */}
-          <label className="mt-6 flex cursor-pointer items-center gap-3 font-semibold">
-            <input
-              type="checkbox"
-              checked={withWrap}
-              onChange={(e) => setWithWrap(e.target.checked)}
-              className="checkbox checkbox-primary"
-            />
-            {P.wrap(wrapPrice)}
-          </label>
+          {/* مستويات التغليف */}
+          <div className="mt-6">
+            <p className="mb-2 font-extrabold">
+              {lang === "ar" ? "🎁 مستوى التغليف" : "🎁 Wrapping level"}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {WRAP_TIERS.map((tier) => (
+                <button
+                  key={tier.id}
+                  type="button"
+                  onClick={() => setWrapTier(tier)}
+                  className={`rounded-full px-4 py-2 font-bold ring-1 transition ${
+                    wrapTier.id === tier.id
+                      ? "bg-rose-dark text-white ring-rose-dark"
+                      : "bg-white/80 text-ink ring-beige-dark hover:text-rose-dark"
+                  }`}
+                >
+                  {lang === "ar" ? tier.ar : tier.en}
+                  {tier.price ? ` (+${tier.price})` : ""}
+                </button>
+              ))}
+            </div>
+          </div>
           <textarea
             value={cardText}
             onChange={(e) => setCardText(e.target.value)}
@@ -131,17 +154,24 @@ export default function Product({
             rows={2}
             className="textarea textarea-bordered mt-4 w-full rounded-2xl text-base"
           />
+          <CardQr text={cardText} lang={lang} />
 
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <button
               type="button"
               onClick={() => {
                 onAddToCart({
-                  key: `product-${product.id}${withWrap ? "-wrap" : ""}`,
-                  name: product.name + (withWrap ? " + لفة هدية" : ""),
+                  key: `product-${product.id}${wrapTier.id !== "none" ? `-wrap-${wrapTier.id}` : ""}${cardText.trim() ? `-card-${encodeMessage(cardText.trim())}` : ""}`,
+                  name:
+                    product.name +
+                    (wrapTier.id !== "none"
+                      ? ` + تغليف ${wrapTier.ar.replace(/^[🎀✨👑] /, "")}`
+                      : ""),
                   emoji: product.emoji,
-                  price: product.price + (withWrap ? wrapPrice : 0),
+                  price: product.price + wrapTier.price,
                   qty,
+                  // رسالة الكارت لازم تسافر مع الطلب عشان الأدمن يطبع الـ QR بتاعها
+                  ...(cardText.trim() ? { cardText: cardText.trim() } : {}),
                 });
                 setAdded(true);
               }}
@@ -177,7 +207,9 @@ export default function Product({
                   <span>{starsText(review.rating)}</span>
                 </p>
                 <p className="mt-2 leading-relaxed text-muted">{review.text}</p>
-                <p className="mt-1 text-sm text-muted">{review.date}</p>
+                <p className="mt-1 text-sm text-muted">
+                  {formatStoredDate(review.date, lang)}
+                </p>
               </article>
             ))}
           </div>
@@ -187,7 +219,7 @@ export default function Product({
           className="mt-8 space-y-4 card bg-base-100 p-6 shadow-md"
           onSubmit={(e) => {
             e.preventDefault();
-            if (!reviewName.trim() || !reviewText.trim()) {
+            if (!reviewText.trim()) {
               setReviewError(
                 lang === "ar"
                   ? "اكتب اسمك ورأيك الأول عشان نقدر ننشر التقييم ✍️"
@@ -197,10 +229,10 @@ export default function Product({
             }
             setReviewError("");
             onAddReview(product.id, {
-              name: reviewName.trim(),
+              name: userName,
               rating: reviewRating,
               text: reviewText.trim(),
-              date: new Date().toLocaleDateString("ar-EG"),
+              date: todayISO(),
             });
             setReviewRating(5);
             setReviewText("");
@@ -209,11 +241,16 @@ export default function Product({
         >
           <h3 className="text-xl font-extrabold">{P.writeReview}</h3>
           <input
-            value={reviewName}
-            onChange={(e) => setReviewName(e.target.value)}
+            value={userName}
+            readOnly
             placeholder={P.namePh}
-            className="input input-bordered w-full rounded-2xl"
+            className="input input-bordered w-full rounded-2xl bg-beige"
           />
+          <p className="text-sm text-muted">
+            {lang === "ar"
+              ? "التقييم بيتنشر باسم حسابك، وتقييم واحد لكل منتج — الجديد بيستبدل القديم."
+              : "Reviews are posted under your account name, one per product — a new one replaces yours."}
+          </p>
           <div className="flex items-center gap-2">
             <span className="font-bold">{P.ratingLabel}</span>
             {[1, 2, 3, 4, 5].map((n) => (

@@ -4,16 +4,130 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <title>هديّة</title>
+    <title>هديّة | هدية صح، من غير حيرة</title>
+    <meta
+      name="description"
+      content="هديّة — اختار المناسبة والميزانية واهتمامات اللي هتهديه، وهنركّب لك بوكس هدية جاهز مع كارت برسالتك وتغليف أنيق، ويوصلك لحد الباب في مصر."
+    />
+    <meta
+      name="keywords"
+      content="هدايا, بوكس هدايا, هدية عيد ميلاد, هدية تخرج, عيد الأم, عيد الحب, هدايا شركات, مصر"
+    />
+    <meta name="theme-color" content="#c96f7f" />
+    <link rel="canonical" href="https://hadiya-hazel.vercel.app/" />
+    <!-- صورة ومعلومات المشاركة على واتساب وفيسبوك -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="هديّة" />
+    <meta property="og:title" content="هديّة | هدية صح، من غير حيرة" />
+    <meta
+      property="og:description"
+      content="ركّب بوكس هدية يناسب الشخص والمناسبة والميزانية — مع كارت برسالتك وتغليف أنيق."
+    />
+    <meta property="og:url" content="https://hadiya-hazel.vercel.app/" />
+    <meta
+      property="og:image"
+      content="https://hadiya-hazel.vercel.app/og-image.jpg"
+    />
+    <meta property="og:locale" content="ar_EG" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="هديّة | هدية صح، من غير حيرة" />
+    <meta
+      name="twitter:description"
+      content="ركّب بوكس هدية يناسب الشخص والمناسبة والميزانية — مع كارت برسالتك وتغليف أنيق."
+    />
+    <meta
+      name="twitter:image"
+      content="https://hadiya-hazel.vercel.app/og-image.jpg"
+    />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="/fonts/cairo-arabic-700-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
   </head>
   <body>
+    <!-- شاشة تحميل هديّة — تختفي أول ما الموقع يجهز -->
+    <div
+      id="splash"
+      style="
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        background: #f7f0e6;
+        transition: opacity 0.45s ease;
+      "
+    >
+      <div
+        style="
+          position: relative;
+          width: 130px;
+          height: 130px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        "
+      >
+        <div
+          style="
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 5px solid #efe3d0;
+            border-top-color: #c96f7f;
+            border-inline-end-color: #c9a227;
+            animation: splash-spin 0.9s linear infinite;
+          "
+        ></div>
+        <div
+          style="
+            font-size: 56px;
+            line-height: 1;
+            animation: splash-bounce 1s ease-in-out infinite;
+          "
+        >
+          🎁
+        </div>
+      </div>
+      <div
+        style="
+          font-family: Cairo, Tajawal, sans-serif;
+          font-size: 34px;
+          font-weight: 900;
+          color: #c96f7f;
+        "
+      >
+        هديّة
+      </div>
+      <style>
+        @keyframes splash-bounce {
+          0%,
+          100% {
+            transform: translateY(0) scale(1);
+          }
+          50% {
+            transform: translateY(-10px) scale(1.06);
+          }
+        }
+        @keyframes splash-spin {
+          to {
+            transform: rotate(360deg);
+          }
+        }
+        @media (prefers-color-scheme: dark) {
+          #splash {
+            background: #121212 !important;
+          }
+        }
+      </style>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

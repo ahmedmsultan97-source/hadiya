@@ -1,12 +1,7 @@
 // لوجو «هديّة» — بوكس هدية مرسوم SVG بألوان الموقع (وردي وذهبي)
-export default function Logo({ className = "h-9 w-9" }) {
+export default function Logo({ className = 'h-9 w-9' }) {
   return (
-    <svg
-      viewBox="0 0 64 64"
-      className={className}
-      role="img"
-      aria-label="Hadiya logo"
-    >
+    <svg viewBox="0 0 64 64" className={className} role="img" aria-label="Hadiya logo">
       {/* فيونكة */}
       <path d="M32 18c-6-9-16-10-17-4-1 5 6 8 17 4Z" fill="#D98A9E" />
       <path d="M32 18c6-9 16-10 17-4 1 5-6 8-17 4Z" fill="#C96F7F" />
@@ -22,5 +17,5 @@ export default function Logo({ className = "h-9 w-9" }) {
         fill="#C9A227"
       />
     </svg>
-  );
+  )
 }

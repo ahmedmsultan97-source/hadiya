@@ -1,3 +1,158 @@
+/* خطوط هديّة من الموقع نفسه — من غير تحميل من جوجل */
+@font-face {
+  font-family: "Cairo";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/cairo-arabic-400-normal.woff2") format("woff2");
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Cairo";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/cairo-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+@font-face {
+  font-family: "Cairo";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/cairo-arabic-600-normal.woff2") format("woff2");
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Cairo";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/cairo-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+@font-face {
+  font-family: "Cairo";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/cairo-arabic-700-normal.woff2") format("woff2");
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Cairo";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/cairo-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+@font-face {
+  font-family: "Cairo";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/cairo-arabic-800-normal.woff2") format("woff2");
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Cairo";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/cairo-latin-800-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+@font-face {
+  font-family: "Cairo";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("/fonts/cairo-arabic-900-normal.woff2") format("woff2");
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Cairo";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("/fonts/cairo-latin-900-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+@font-face {
+  font-family: "Tajawal";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/tajawal-arabic-400-normal.woff2") format("woff2");
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Tajawal";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/tajawal-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+@font-face {
+  font-family: "Tajawal";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/tajawal-arabic-500-normal.woff2") format("woff2");
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Tajawal";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/tajawal-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+@font-face {
+  font-family: "Tajawal";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/tajawal-arabic-700-normal.woff2") format("woff2");
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Tajawal";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/tajawal-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+@font-face {
+  font-family: "Tajawal";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/tajawal-arabic-800-normal.woff2") format("woff2");
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: "Tajawal";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/tajawal-latin-800-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+
 @import "tailwindcss";
 
 @plugin "daisyui" {
@@ -71,9 +226,81 @@ body {
   font-family: var(--font-cairo);
 }
 
+/* منع أي عنصر يطلع بره عرض الصفحة ويعمل سكرول أفقي */
+html,
+body {
+  overflow-x: clip;
+}
+
 /* سهم اليد على كل الزراير */
 button:not(:disabled) {
   cursor: pointer;
+}
+
+/* تأثير الضغط على أي زرار — يصغر سنة وينوّر/يغمق لحظة ما تدوس،
+   فتبقى حاسس إن الدوسة وصلت (إضافة، حذف، تعديل، أي زرار في الموقع) */
+button:not(:disabled),
+a[href],
+.collapse-title,
+[role="button"],
+label.cursor-pointer,
+select:not(:disabled) {
+  transition:
+    transform 0.15s ease,
+    filter 0.15s ease,
+    box-shadow 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+}
+button:not(:disabled):active,
+a[href]:active,
+.collapse-title:active,
+[role="button"]:active {
+  transform: scale(0.94);
+  filter: brightness(0.9);
+  box-shadow: inset 0 2px 6px rgb(0 0 0 / 0.18);
+}
+/* زراير الواتساب زي ما هي من غير تصغير */
+a[href*="wa.me"]:active {
+  transform: none;
+  filter: none;
+  box-shadow: none;
+}
+/* اللي شكله مش زرار بس بيتداس: كارت النقاط في السلة، مفتاح الإهداء المجهول،
+   اختيارات الدفع، والقوائم المنسدلة (المدينة، ميعاد التوصيل، الترتيب) —
+   تصغير أخف عشان عناصر عريضة */
+label.cursor-pointer:active,
+select:not(:disabled):active {
+  transform: scale(0.98);
+  filter: brightness(0.95);
+}
+/* سلايدر الكمية في صفحة الشركات — تظليل بس، من غير تصغير عشان السحب */
+input[type="range"]:active {
+  filter: brightness(0.92);
+}
+/* الروابط اللي شكلها نص (القائمة والفوتر) لازم تبقى inline-block عشان التصغير يبان عليها */
+a[href]:not(.block):not(.flex):not(.btn) {
+  display: inline-block;
+}
+/* اللي بيحب تقليل الحركة في إعدادات جهازه — من غير تصغير */
+@media (prefers-reduced-motion: reduce) {
+  button:not(:disabled),
+  a[href],
+  .collapse-title,
+  [role="button"],
+  label.cursor-pointer,
+  select:not(:disabled) {
+    transition: filter 0.15s ease;
+  }
+  button:not(:disabled):active,
+  a[href]:active,
+  .collapse-title:active,
+  [role="button"]:active,
+  label.cursor-pointer:active,
+  select:not(:disabled):active {
+    transform: none;
+  }
 }
 
 /* الوضع الليلي: نقلب قيم الألوان نفسها، فكل الصفحات تتظلم من غير ما نلمسها */
@@ -94,4 +321,160 @@ button:not(:disabled) {
 .dark .bg-white\/70,
 .dark .bg-white\/80 {
   background-color: rgb(30 30 30 / 0.9);
+}
+
+/* حركة ناعمة عند تغيير الصفحة */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.page-enter {
+  animation: page-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+/* علامة «تم ✓» اللي بتظهر بعد دوس أي زرار */
+@keyframes done-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 14px) scale(0.85);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.05);
+  }
+  30% {
+    transform: translate(-50%, 0) scale(1);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.95);
+  }
+}
+.done-toast {
+  animation: done-pop 1.3s ease both;
+}
+
+/* تظبيط الموبايل — شاشات صغيرة */
+@media (max-width: 640px) {
+  /* خانات الإدخال بخط 16px عشان آيفون ما يعملش زوم لوحده */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+  /* العناوين الكبيرة تصغر شوية على الموبايل */
+  h1 {
+    font-size: 1.9rem !important;
+    line-height: 1.35 !important;
+  }
+  h2 {
+    font-size: 1.45rem !important;
+    line-height: 1.4 !important;
+  }
+  /* أزرار أكبر للمس */
+  button,
+  a.btn {
+    min-height: 44px;
+  }
+  /* الصور ما تطلعش بره الشاشة */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+  /* الكروت بحشو أقل */
+  .card {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* وميض السلة الذهبي لما تضيف حاجة */
+@keyframes cart-flash {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(201 162 39 / 0);
+    filter: brightness(1);
+  }
+  25% {
+    box-shadow:
+      0 0 0 6px rgb(201 162 39 / 0.55),
+      0 0 22px 6px rgb(201 162 39 / 0.7);
+    filter: brightness(1.25);
+  }
+  50% {
+    box-shadow: 0 0 0 2px rgb(201 162 39 / 0.25);
+    filter: brightness(1.05);
+  }
+  75% {
+    box-shadow:
+      0 0 0 6px rgb(201 162 39 / 0.55),
+      0 0 22px 6px rgb(201 162 39 / 0.7);
+    filter: brightness(1.25);
+  }
+}
+.cart-flash {
+  animation: cart-flash 0.9s ease;
+}
+
+/* ظهور الأقسام بحركة ناعمة عند السكرول */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.65s ease,
+    transform 0.65s ease;
+}
+.reveal-shown {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* تأثير hover على الكروت — الكارت يترفع سنة وظله يكبر، والصورة تكبر بهدوء */
+@media (hover: hover) {
+  .card {
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 34px -14px rgb(201 111 127 / 0.38);
+  }
+  .card img {
+    transition: transform 0.45s ease;
+  }
+  .card:hover img {
+    transform: scale(1.05);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card img {
+    transition: none;
+  }
+  .card:hover {
+    transform: none;
+  }
+  .card:hover img {
+    transform: none;
+  }
 }

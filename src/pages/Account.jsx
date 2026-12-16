@@ -1,60 +1,22 @@
 import { useState } from 'react'
-import { SLOT_EN, PAYMENT_EN, displayValue, formatStoredDate } from '../data/displayValues'
-// عرض تاريخ التوصيل المختار لو موجود في الطلب
-function deliveryText(order, lang = 'ar') {
-  if (!order.deliveryDate) return ''
-  const d = new Date(order.deliveryDate + 'T12:00:00').toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-EG', { weekday: 'long', day: 'numeric', month: 'long' })
-  return `${lang === 'ar' ? '📅 التوصيل' : '📅 Delivery'}: ${d}${order.deliverySlot ? ` — ${displayValue(SLOT_EN, order.deliverySlot, lang)}` : ''}`
-}
-
-
-const CITY_EN = { 'القاهرة': 'Cairo', 'الجيزة': 'Giza', 'الإسكندرية': 'Alexandria', 'المنصورة': 'Mansoura', 'أسيوط': 'Assiut', 'طنطا': 'Tanta', 'مدينة أخرى': 'Other city' }
+import { useAuth } from '../context/useAuth'
+import { useOrders } from '../context/useOrders'
+import { useCart } from '../context/useCart'
+import { useRouter } from '../context/useRouter'
+import { useUi } from '../context/useUi'
+import { PAYMENT_EN, displayValue, formatStoredDate, CITY_EN, deliveryText } from '../data/displayValues'
 
 // نصوص تذكير المناسبات
-const REMINDER_LABELS = {
-  ar: {
-    title: '🔔 تذكير بالمناسبات',
-    hint: 'سجّل مناسبات اللي بتحبهم وهنفكرك بيها قبل ما تيجي عشان تلحق تجهز الهدية.',
-    person: 'اسم الشخص',
-    personPh: 'مثال: ماما',
-    occasion: 'المناسبة',
-    occasions: ['عيد ميلاد', 'عيد الأم', 'عيد الحب', 'خطوبة', 'زواج', 'تخرج', 'نجاح', 'مولود جديد', 'مناسبة أخرى'],
-    date: 'تاريخ المناسبة',
-    add: 'إضافة تذكير 🔔',
-    empty: 'لسه مفيش مناسبات مسجلة.',
-    errFill: 'اكتب اسم الشخص واختار التاريخ الأول ✍️',
-    inDays: (d) => (d === 0 ? 'النهارده! 🎉' : d === 1 ? 'بكرة!' : `بعد ${d} يوم`),
-    delete: 'حذف',
-  },
-  en: {
-    title: '🔔 Occasion Reminders',
-    hint: 'Save your loved ones’ occasions and we will remind you before they come so you can prepare the gift in time.',
-    person: 'Person name',
-    personPh: 'e.g. Mom',
-    occasion: 'Occasion',
-    occasions: ['Birthday', "Mother's Day", "Valentine's", 'Engagement', 'Wedding', 'Graduation', 'Success', 'New Baby', 'Other'],
-    date: 'Occasion date',
-    add: 'Add reminder 🔔',
-    empty: 'No occasions saved yet.',
-    errFill: 'Write the person name and pick a date first ✍️',
-    inDays: (d) => (d === 0 ? 'Today! 🎉' : d === 1 ? 'Tomorrow!' : `In ${d} days`),
-    delete: 'Delete',
-  },
-}
+import { REMINDER_LABELS, OCCASION_VALUES, daysUntil } from './account/labels'
 
-const OCCASION_VALUES = ['عيد ميلاد', 'عيد الأم', 'عيد الحب', 'خطوبة', 'زواج', 'تخرج', 'نجاح', 'مولود جديد', 'مناسبة أخرى']
-
-// أيام لحد أقرب مرة جاية للمناسبة (بتتكرر كل سنة)
-export function daysUntil(dateStr) {
-  const now = new Date()
-  now.setHours(0, 0, 0, 0)
-  const d = new Date(dateStr + 'T00:00:00')
-  let next = new Date(now.getFullYear(), d.getMonth(), d.getDate())
-  if (next < now) next = new Date(now.getFullYear() + 1, d.getMonth(), d.getDate())
-  return Math.round((next - now) / 86400000)
-}
-
-export default function Account({ orders, onGoShop, onTrack, t, lang, reminders = [], onAddReminder, onDeleteReminder, points = 0, onChangePassword }) {
+export default function Account() {
+  const { t, lang } = useUi()
+  const { navigate } = useRouter()
+  const { myPoints: points } = useCart()
+  const { visibleOrders: orders, myReminders: reminders, addReminder: onAddReminder, deleteReminder: onDeleteReminder, setTrackPrefill } = useOrders()
+  const { changePassword: onChangePassword } = useAuth()
+  const onGoShop = () => navigate('shop')
+  const onTrack = (n) => { setTrackPrefill(n ?? null); navigate('track') }
   const R = REMINDER_LABELS[lang] || REMINDER_LABELS.ar
   const [person, setPerson] = useState('')
   const [occasion, setOccasion] = useState(OCCASION_VALUES[0])
@@ -113,7 +75,6 @@ export default function Account({ orders, onGoShop, onTrack, t, lang, reminders 
           {lang === 'ar' ? 'بتكسب نقطة مع كل 10 جنيه في طلباتك، وكل 100 نقطة = 50 جنيه خصم في السلة.' : 'Earn 1 point per 10 EGP spent; every 100 points = 50 EGP off in the cart.'}
         </p>
       </section>
-
 
       {/* تذكير بالمناسبات */}
       <section className="mt-12 card bg-base-100 p-6 shadow-md">

@@ -1,20 +1,21 @@
-import ProductImage from "../components/ProductImage";
+import ProductImage from '../components/ProductImage'
+import { useCart } from '../context/useCart'
+import { useShop } from '../context/useShop'
+import { useRouter } from '../context/useRouter'
+import { useUi } from '../context/useUi'
 
-export default function Wishlist({
-  products = [],
-  wishlist,
-  onToggleWishlist,
-  onSelectProduct,
-  onAddToCart,
-  onGoShop,
-  t,
-  lang,
-}) {
-  const W = t.wishlist;
-  const cur = t.shop.currency;
-  const pName = (p) => (lang === "en" ? p.nameEn || p.name : p.name);
-  const pDesc = (p) => (lang === "en" ? p.descEn || p.desc : p.desc);
-  const items = products.filter((p) => wishlist.includes(p.id));
+export default function Wishlist() {
+  const { t, lang } = useUi()
+  const { navigate } = useRouter()
+  const { catalog: products } = useShop()
+  const { wishlist, toggleWishlist: onToggleWishlist, addToCart: onAddToCart } = useCart()
+  const onSelectProduct = (p) => navigate('product', p.id)
+  const onGoShop = () => navigate('shop')
+  const W = t.wishlist
+  const cur = t.shop.currency
+  const pName = (p) => (lang === 'en' ? p.nameEn || p.name : p.name)
+  const pDesc = (p) => (lang === 'en' ? p.descEn || p.desc : p.desc)
+  const items = products.filter((p) => wishlist.includes(p.id))
 
   if (items.length === 0) {
     return (
@@ -30,7 +31,7 @@ export default function Wishlist({
           {W.shopBtn}
         </button>
       </main>
-    );
+    )
   }
 
   return (
@@ -39,26 +40,13 @@ export default function Wishlist({
       <div className="mt-10 grid gap-6 sm:grid-cols-2 md:grid-cols-3">
         {items.map((product) => (
           <article key={product.id} className="card bg-base-100 p-6 shadow-md">
-            <button
-              type="button"
-              onClick={() => onSelectProduct(product)}
-              className="text-start"
-            >
-              <ProductImage
-                src={product.image}
-                emoji={product.emoji}
-                alt={pName(product)}
-                className="h-48 w-full rounded-2xl"
-              />
+            <button type="button" onClick={() => onSelectProduct(product)} className="text-start">
+              <ProductImage src={product.image} emoji={product.emoji} alt={pName(product)} className="h-48 w-full rounded-2xl" />
               <h3 className="mt-3 text-xl font-extrabold">{pName(product)}</h3>
             </button>
-            <p className="mt-3 flex-1 leading-relaxed text-muted">
-              {pDesc(product)}
-            </p>
+            <p className="mt-3 flex-1 leading-relaxed text-muted">{pDesc(product)}</p>
             <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-beige-dark pt-4">
-              <span className="whitespace-nowrap text-lg font-black text-rose-dark">
-                {product.price} {cur}
-              </span>
+              <span className="whitespace-nowrap text-lg font-black text-rose-dark">{product.price} {cur}</span>
               <span className="flex flex-wrap gap-1.5">
                 <button
                   type="button"
@@ -88,5 +76,5 @@ export default function Wishlist({
         ))}
       </div>
     </main>
-  );
+  )
 }

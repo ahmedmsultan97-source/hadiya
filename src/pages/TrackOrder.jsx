@@ -1,60 +1,27 @@
-import { useEffect, useState } from 'react'
-import { SLOT_EN, displayValue, formatStoredDate } from '../data/displayValues'
+import { useState } from 'react'
+import { useOrders } from '../context/useOrders'
+import { useUi } from '../context/useUi'
+import { formatStoredDate, CITY_EN, deliveryText } from '../data/displayValues'
 
 // صفحة مستقلة «تتبع طلبك»: العميل يدخل رقم الطلب + رقم الموبايل (تحقق خفيف)
 // ويشوف خط زمني بصري: تم الاستلام → بيتم تجهيز الهدية → خرج للتوصيل → تم التوصيل
 // كل مرحلة بتوقيتها، والوقت بيتسجل لما الأدمن يغيّر الحالة من لوحة التحكم.
 // الستاتوسات الحالية في الأدمن: 'جديد — بيتم تجهيزه' / 'تم الشحن' / 'تم التوصيل' / 'ملغي'
-const STAGE_FOR_STATUS = {
-  'جديد — بيتم تجهيزه': 1,
-  'تم الشحن': 2,
-  'تم التوصيل': 3,
-}
+import { STAGE_FOR_STATUS, phonesMatch } from './account/trackLabels'
 
-const CITY_EN = { 'القاهرة': 'Cairo', 'الجيزة': 'Giza', 'الإسكندرية': 'Alexandria', 'المنصورة': 'Mansoura', 'أسيوط': 'Assiut', 'طنطا': 'Tanta', 'مدينة أخرى': 'Other city' }
-
-function digitsOnly(v) {
-  return String(v || '').replace(/\D/g, '')
-}
-
-function phonesMatch(a, b) {
-  const x = digitsOnly(a)
-  const y = digitsOnly(b)
-  if (!x || !y) return false
-  // نقارن آخر 9 أرقام عشان نستحمل 0 في الأول أو +20
-  return x.slice(-9) === y.slice(-9)
-}
-
-
-// عرض تاريخ التوصيل المختار لو موجود في الطلب
-function deliveryText(order, lang = 'ar') {
-  if (!order.deliveryDate) return ''
-  const d = new Date(order.deliveryDate + 'T12:00:00').toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-EG', { weekday: 'long', day: 'numeric', month: 'long' })
-  return `${lang === 'ar' ? '📅 التوصيل' : '📅 Delivery'}: ${d}${order.deliverySlot ? ` — ${displayValue(SLOT_EN, order.deliverySlot, lang)}` : ''}`
-}
-
-export default function TrackOrder({ orders, initialNumber = null, onTrackAgain, t, lang }) {
+export default function TrackOrder() {
+  const { t, lang } = useUi()
+  const { visibleOrders: orders, trackPrefill: initialNumber, setTrackPrefill } = useOrders()
+  const onTrackAgain = () => setTrackPrefill(null)
   const K = t.track
   const cur = t.shop.currency
-  const [numberInput, setNumberInput] = useState('')
+  const [numberInput, setNumberInput] = useState(() => (initialNumber ? String(initialNumber) : ''))
   const [phoneInput, setPhoneInput] = useState('')
-  const [order, setOrder] = useState(null)
+  const [order, setOrder] = useState(() => (initialNumber ? orders.find((o) => String(o.number) === String(initialNumber).trim()) || null : null))
   const [error, setError] = useState('')
 
   const findOrder = (num) => orders.find((o) => String(o.number) === String(num).trim())
 
-  // جاي من «حسابي» أو من شاشة تأكيد الطلب: الطلب بتاعه أصلًا، نعرضه على طول
-  useEffect(() => {
-    if (initialNumber) {
-      const found = findOrder(initialNumber)
-      if (found) {
-        setNumberInput(String(initialNumber))
-        setOrder(found)
-        setError('')
-      }
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialNumber])
 
   const search = (e) => {
     if (e) e.preventDefault()

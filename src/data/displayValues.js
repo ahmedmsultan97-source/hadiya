@@ -2,6 +2,16 @@
 // حالة الدفع، مناسبة طلبات الشركات) لما الواجهة تبقى إنجليزي،
 // وعرض التواريخ المتسجلة حسب لغة الواجهة.
 
+export const CITY_EN = {
+  'القاهرة': 'Cairo',
+  'الجيزة': 'Giza',
+  'الإسكندرية': 'Alexandria',
+  'المنصورة': 'Mansoura',
+  'أسيوط': 'Assiut',
+  'طنطا': 'Tanta',
+  'مدينة أخرى': 'Other city',
+}
+
 export const SLOT_EN = {
   'صباحًا (10ص – 2م)': 'Morning (10am – 2pm)',
   'بعد الظهر (2م – 6م)': 'Afternoon (2pm – 6pm)',
@@ -69,4 +79,11 @@ export function formatStoredDate(value, lang) {
     month: 'long',
     year: 'numeric',
   })
+}
+
+// عرض تاريخ التوصيل المختار لو موجود في الطلب
+export function deliveryText(order, lang = 'ar') {
+  if (!order.deliveryDate) return ''
+  const d = new Date(order.deliveryDate + 'T12:00:00').toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-EG', { weekday: 'long', day: 'numeric', month: 'long' })
+  return `${lang === 'ar' ? '📅 التوصيل' : '📅 Delivery'}: ${d}${order.deliverySlot ? ` — ${displayValue(SLOT_EN, order.deliverySlot, lang)}` : ''}`
 }

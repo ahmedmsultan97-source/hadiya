@@ -1,8 +1,31 @@
 import { useState } from 'react'
+import { useCart } from '../context/useCart'
+import { useRouter } from '../context/useRouter'
+import { useAuth } from '../context/useAuth'
+import { useUi } from '../context/useUi'
 import Logo from '../components/Logo'
 import { passwordStrength } from '../data/auth'
 
-export default function Login({ t, lang, onLogin, onRegister, onToggleLang, theme, onToggleTheme }) {
+export default function Login() {
+  const { t, lang, theme, toggleLang: onToggleLang, toggleTheme: onToggleTheme } = useUi()
+  const { login, register } = useAuth()
+  const { navigate, completeLogin, clearPending } = useRouter()
+  const { mergeGuestData } = useCart()
+  const onLogin = async (email, password) => {
+    const { error, user } = await login(email, password)
+    if (error) return error
+    mergeGuestData(user.email)
+    completeLogin(user)
+    return null
+  }
+  const onRegister = async (name, email, password) => {
+    const { error, user } = await register(name, email, password)
+    if (error) return error
+    mergeGuestData(user.email)
+    completeLogin(user)
+    return null
+  }
+  const onBack = () => { clearPending(); navigate('home') }
   const A = t.auth
   const [mode, setMode] = useState('login')
   const [name, setName] = useState('')
@@ -46,9 +69,9 @@ export default function Login({ t, lang, onLogin, onRegister, onToggleLang, them
   return (
     <div className="flex min-h-screen flex-col bg-beige font-cairo text-ink">
       <div className="flex items-center justify-between px-4 py-4">
-        <span className="text-3xl font-black text-rose-dark">
+        <button type="button" onClick={onBack} className="text-3xl font-black text-rose-dark" aria-label={lang === 'ar' ? 'الرجوع للمتجر' : 'Back to shop'}>
           <span className="flex items-center gap-2"><Logo className="h-10 w-10" />{lang === 'ar' ? 'هديّة' : 'Hadiya'}</span>
-        </span>
+        </button>
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -68,7 +91,7 @@ export default function Login({ t, lang, onLogin, onRegister, onToggleLang, them
         </div>
       </div>
 
-      <main className="flex flex-1 items-center justify-center px-4 pb-16">
+      <main className="flex flex-1 flex-col items-center justify-center px-4 pb-16">
         <div className="card w-full max-w-md bg-base-100 p-7 shadow-md md:p-9">
           <h1 className="text-center text-3xl font-black text-ink">
             {mode === 'login' ? A.login : A.register}
@@ -121,6 +144,11 @@ export default function Login({ t, lang, onLogin, onRegister, onToggleLang, them
           </p>
 
         </div>
+        {onBack && (
+          <button type="button" onClick={onBack} className="mt-4 font-bold text-rose-dark hover:underline">
+            {lang === 'ar' ? '← كمّل تصفح من غير حساب' : '← Continue browsing as a guest'}
+          </button>
+        )}
       </main>
     </div>
   )

@@ -1,20 +1,45 @@
 import { useEffect, useRef, useState } from "react";
+import { useCart } from "../context/useCart";
+import { useAuth } from "../context/useAuth";
+import { useRouter } from "../context/useRouter";
+import { useUi } from "../context/useUi";
 import Logo from "./Logo";
 
-export default function Navbar({
-  onNavigate,
-  currentPage,
-  cartCount = 0,
-  wishlistCount = 0,
-  t,
-  lang,
-  onToggleLang,
-  theme,
-  onToggleTheme,
-  user = null,
-  isAdmin = false,
-  onLogout,
-}) {
+const LINK_ICONS = {
+  home: "🏠",
+  builder: "🎁",
+  shop: "🛍️",
+  wishlist: "🤍",
+  account: "👤",
+  track: "🚚",
+  about: "ℹ️",
+  voucher: "🎟️",
+  corporate: "🏢",
+  group: "👥",
+  occasions: "📅",
+  wheel: "🎡",
+  feedback: "💬",
+  cart: "🛒",
+  admin: "📊",
+};
+
+export default function Navbar() {
+  const {
+    t,
+    lang,
+    theme,
+    toggleLang: onToggleLang,
+    toggleTheme: onToggleTheme,
+  } = useUi();
+  const { page: currentPage, navigate: onNavigate } = useRouter();
+  const { currentUser: user, isAdmin, logout: authLogout } = useAuth();
+  const { cartCount, wishlist } = useCart();
+  const wishlistCount = wishlist.length;
+  const onLogout = () => {
+    authLogout();
+    onNavigate("home");
+  };
+  const onLogin = () => onNavigate("login");
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartFlash, setCartFlash] = useState(false);
   const prevCart = useRef(cartCount);
@@ -54,17 +79,11 @@ export default function Navbar({
           page: "voucher",
         },
         { label: lang === "ar" ? "للشركات" : "Corporate", page: "corporate" },
+        { label: lang === "ar" ? "هدية جماعية" : "Group Gift", page: "group" },
+        { label: lang === "ar" ? "المناسبات" : "Occasions", page: "occasions" },
+        { label: lang === "ar" ? "عجلة الحظ" : "Wheel", page: "wheel" },
         {
-          label: lang === "ar" ? "هدية جماعية 🎉" : "Group Gift 🎉",
-          page: "group",
-        },
-        {
-          label: lang === "ar" ? "المناسبات 🗓️" : "Occasions 🗓️",
-          page: "occasions",
-        },
-        { label: lang === "ar" ? "عجلة الحظ 🎡" : "Wheel 🎡", page: "wheel" },
-        {
-          label: lang === "ar" ? "شكاوى ومقترحات 💬" : "Feedback 💬",
+          label: lang === "ar" ? "شكاوى ومقترحات" : "Feedback",
           page: "feedback",
         },
         { label: t.nav.cart, page: "cart" },
@@ -76,21 +95,26 @@ export default function Navbar({
     onNavigate(link.page);
   };
 
-  const linkLabel = (link) => (
-    <>
-      {link.label}
-      {link.page === "cart" && cartCount > 0 && (
-        <span className="ms-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-xs font-black text-white">
-          {cartCount}
-        </span>
-      )}
-      {link.page === "wishlist" && wishlistCount > 0 && (
-        <span className="ms-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-dark px-1 text-xs font-black text-white">
-          {wishlistCount}
-        </span>
-      )}
-    </>
-  );
+  const linkLabel = (link) => {
+    return (
+      <>
+        {LINK_ICONS[link.page] && (
+          <span className="me-1">{LINK_ICONS[link.page]}</span>
+        )}
+        {link.label}
+        {link.page === "cart" && cartCount > 0 && (
+          <span className="ms-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-xs font-black text-white">
+            {cartCount}
+          </span>
+        )}
+        {link.page === "wishlist" && wishlistCount > 0 && (
+          <span className="ms-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-dark px-1 text-xs font-black text-white">
+            {wishlistCount}
+          </span>
+        )}
+      </>
+    );
+  };
 
   return (
     <header className="sticky top-0 z-50 border-b border-beige-dark bg-beige/90 backdrop-blur">
@@ -126,12 +150,26 @@ export default function Navbar({
             onClick={onToggleLang}
             className="hidden rounded-full bg-white px-3.5 py-1.5 font-black text-rose-dark ring-1 ring-rose-dark transition hover:bg-beige lg:block"
           >
-            🌐 {t.nav.langBtn}
+            <span className="inline-flex items-center gap-1.5">
+              🌐{t.nav.langBtn}
+            </span>
           </button>
+          {!user && (
+            <button
+              type="button"
+              data-no-done
+              onClick={onLogin}
+              className="rounded-full bg-rose-dark px-4 py-1.5 font-black text-white transition hover:bg-rose"
+            >
+              {t.auth.loginBtn}
+            </button>
+          )}
           {user && (
             <>
               <span className="hidden rounded-full bg-beige-dark px-3.5 py-1.5 font-bold text-ink 2xl:block">
-                👋 {user.name}
+                <span className="inline-flex items-center gap-1.5">
+                  👤{user.name}
+                </span>
               </span>
               <button
                 type="button"
@@ -157,7 +195,7 @@ export default function Navbar({
             >
               🛒
               {cartCount > 0 && (
-                <span className="absolute -top-1.5 -inset-e-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-xs font-black text-white">
+                <span className="absolute -top-1.5 inset-e-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-xs font-black text-white">
                   {cartCount}
                 </span>
               )}
@@ -220,12 +258,16 @@ export default function Navbar({
             onClick={onToggleLang}
             className="mt-3 w-full rounded-2xl bg-white/80 px-4 py-3 text-center font-black text-rose-dark ring-1 ring-beige-dark transition hover:ring-rose"
           >
-            🌐 {t.nav.langBtn}
+            <span className="inline-flex items-center gap-1.5">
+              🌐{t.nav.langBtn}
+            </span>
           </button>
           {user && (
             <div className="mt-3 flex items-center justify-between gap-2">
               <span className="rounded-full bg-beige-dark px-3.5 py-2 font-bold text-ink">
-                👋 {user.name}
+                <span className="inline-flex items-center gap-1.5">
+                  👤{user.name}
+                </span>
               </span>
               <button
                 type="button"

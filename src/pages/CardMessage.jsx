@@ -1,7 +1,17 @@
+import { messageFromHash } from '../data/cardMessage'
+import { useRouter } from '../context/useRouter'
+import { useUi } from '../context/useUi'
+import { Navigate } from 'react-router-dom'
+import { useState } from 'react'
 import Logo from '../components/Logo'
 
 // الصفحة اللي بيفتحها الـ QR المطبوع على كارت الهدية
-export default function CardMessage({ message, lang, onStartBuilder }) {
+export default function CardMessage() {
+  const { lang } = useUi()
+  const { navigate } = useRouter()
+  const onStartBuilder = () => navigate('builder')
+  const [message] = useState(() => messageFromHash())
+  if (!message) return <Navigate to="/" replace />
   return (
     <main className="mx-auto max-w-2xl px-4 py-16 text-center">
       <div className="flex justify-center">

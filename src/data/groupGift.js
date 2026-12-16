@@ -30,5 +30,5 @@ export function groupGiftLink(gift) {
 }
 
 export function collectedAmount(gift) {
-  return gift.contributions.reduce((sum, c) => sum + (Number(c.amount) || 0), 0)
+  return (gift.contributions || []).reduce((sum, c) => sum + (Number(c.amount) || 0), 0)
 }

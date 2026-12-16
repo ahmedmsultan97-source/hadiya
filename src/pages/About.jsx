@@ -1,4 +1,6 @@
 import Logo from '../components/Logo'
+import { useRouter } from '../context/useRouter'
+import { useUi } from '../context/useUi'
 
 // صفحة «من نحن» — المحتوى بالعربي والإنجليزي حسب لغة الموقع
 const CONTENT = {
@@ -40,7 +42,10 @@ const CONTENT = {
   },
 }
 
-export default function About({ lang, onStartBuilder }) {
+export default function About() {
+  const { lang } = useUi()
+  const { navigate } = useRouter()
+  const onStartBuilder = () => navigate('builder')
   const c = CONTENT[lang] || CONTENT.ar
 
   return (

@@ -7,16 +7,13 @@ export default function CardQr({ text, lang }) {
   const [src, setSrc] = useState('')
 
   useEffect(() => {
-    if (!text.trim()) {
-      setSrc('')
-      return
-    }
+    if (!text.trim()) return
     QRCode.toDataURL(messageLink(text.trim()), { width: 220, margin: 1, color: { dark: '#3a2e2a', light: '#ffffff' } })
       .then(setSrc)
       .catch(() => setSrc(''))
   }, [text])
 
-  if (!src) return null
+  if (!text.trim() || !src) return null
 
   return (
     <div className="mt-4 flex items-center gap-4 rounded-2xl bg-beige p-4 ring-1 ring-beige-dark">

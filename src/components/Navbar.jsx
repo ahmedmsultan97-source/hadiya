@@ -86,7 +86,6 @@ export default function Navbar() {
           label: lang === "ar" ? "شكاوى ومقترحات" : "Feedback",
           page: "feedback",
         },
-        { label: t.nav.cart, page: "cart" },
       ];
 
   const handle = (link) => (e) => {
@@ -102,11 +101,6 @@ export default function Navbar() {
           <span className="me-1">{LINK_ICONS[link.page]}</span>
         )}
         {link.label}
-        {link.page === "cart" && cartCount > 0 && (
-          <span className="ms-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-xs font-black text-white">
-            {cartCount}
-          </span>
-        )}
         {link.page === "wishlist" && wishlistCount > 0 && (
           <span className="ms-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-dark px-1 text-xs font-black text-white">
             {wishlistCount}
@@ -148,12 +142,32 @@ export default function Navbar() {
             type="button"
             data-no-done
             onClick={onToggleLang}
-            className="hidden rounded-full bg-white px-3.5 py-1.5 font-black text-rose-dark ring-1 ring-rose-dark transition hover:bg-beige lg:block"
+            className="rounded-full bg-white px-2.5 py-1.5 font-black text-rose-dark ring-1 ring-rose-dark transition hover:bg-beige sm:px-3.5"
           >
             <span className="inline-flex items-center gap-1.5">
               🌐{t.nav.langBtn}
             </span>
           </button>
+          {/* السلة علامة بس جنب اللغة — في كل الشاشات */}
+          {!isAdmin && (
+            <button
+              type="button"
+              data-no-done
+              onClick={() => {
+                setMenuOpen(false);
+                onNavigate("cart");
+              }}
+              aria-label={t.nav.cart}
+              className={`relative rounded-full bg-white px-3 py-1.5 text-lg ring-1 ring-beige-dark transition hover:ring-rose ${cartFlash ? "cart-flash bg-gold/30" : ""}`}
+            >
+              🛒
+              {cartCount > 0 && (
+                <span className="absolute -top-1.5 -inset-e-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-xs font-black text-white">
+                  {cartCount}
+                </span>
+              )}
+            </button>
+          )}
           {!user && (
             <button
               type="button"
@@ -181,26 +195,6 @@ export default function Navbar() {
               </button>
             </>
           )}
-          {/* زرار السلة على الموبايل مكان زرار اللغة */}
-          {!isAdmin && (
-            <button
-              type="button"
-              data-no-done
-              onClick={() => {
-                setMenuOpen(false);
-                onNavigate("cart");
-              }}
-              aria-label={t.nav.cart}
-              className={`relative rounded-full bg-white px-3 py-1.5 text-lg ring-1 ring-beige-dark transition hover:ring-rose lg:hidden ${cartFlash ? "cart-flash bg-gold/30" : ""}`}
-            >
-              🛒
-              {cartCount > 0 && (
-                <span className="absolute -top-1.5 inset-e-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-xs font-black text-white">
-                  {cartCount}
-                </span>
-              )}
-            </button>
-          )}
           {/* زرار القائمة على الموبايل */}
           <button
             type="button"
@@ -224,7 +218,7 @@ export default function Navbar() {
               onClick={handle(link)}
               className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[15px] font-semibold transition hover:text-rose-dark ${
                 link.page === currentPage ? "text-rose-dark" : "text-ink"
-              } ${link.page === "cart" && cartFlash ? "cart-flash bg-gold/30" : ""}`}
+              }`}
             >
               {linkLabel(link)}
             </a>

@@ -112,7 +112,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-beige-dark bg-beige/90 backdrop-blur">
-      <nav className="mx-auto flex w-full max-w-368 items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-4 lg:px-8">
+      <nav className="mx-auto flex w-full max-w-368 items-center justify-between gap-1 px-2 py-2 sm:gap-4 sm:px-4 sm:py-3 lg:px-8">
         <a
           href="#"
           onClick={(e) => {
@@ -120,21 +120,21 @@ export default function Navbar() {
             setMenuOpen(false);
             onNavigate("home");
           }}
-          className="shrink-0 text-xl font-black text-rose-dark sm:text-2xl md:text-3xl"
+          className="shrink-0 text-base font-black text-rose-dark sm:text-2xl md:text-3xl"
         >
           <span className="flex items-center gap-2">
-            <Logo className="h-8 w-8 sm:h-9 sm:w-9" />
+            <Logo className="h-6 w-6 sm:h-9 sm:w-9" />
             {lang === "ar" ? "هديّة" : "Hadiya"}
           </span>
         </a>
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <button
             type="button"
             data-no-done
             onClick={onToggleTheme}
             aria-label="الوضع الليلي"
-            className="rounded-full bg-white px-3 py-1.5 text-base ring-1 ring-beige-dark transition hover:ring-rose"
+            className="rounded-full bg-white px-2 py-1 text-sm ring-1 ring-beige-dark transition hover:ring-rose sm:px-3 sm:py-1.5 sm:text-base"
           >
             {theme === "dark" ? "☀️" : "🌙"}
           </button>
@@ -142,7 +142,7 @@ export default function Navbar() {
             type="button"
             data-no-done
             onClick={onToggleLang}
-            className="rounded-full bg-white px-2.5 py-1.5 font-black text-rose-dark ring-1 ring-rose-dark transition hover:bg-beige sm:px-3.5"
+            className="rounded-full bg-white px-2 py-1 text-sm font-black text-rose-dark ring-1 ring-rose-dark transition hover:bg-beige sm:px-3.5 sm:py-1.5 sm:text-base"
           >
             <span className="inline-flex items-center gap-1.5">
               🌐{t.nav.langBtn}
@@ -158,11 +158,11 @@ export default function Navbar() {
                 onNavigate("cart");
               }}
               aria-label={t.nav.cart}
-              className={`relative rounded-full bg-white px-3 py-1.5 text-lg ring-1 ring-beige-dark transition hover:ring-rose ${cartFlash ? "cart-flash bg-gold/30" : ""}`}
+              className={`relative rounded-full bg-white px-2 py-1 text-base ring-1 ring-beige-dark transition hover:ring-rose sm:px-3 sm:py-1.5 sm:text-lg ${cartFlash ? "cart-flash bg-gold/30" : ""}`}
             >
               🛒
               {cartCount > 0 && (
-                <span className="absolute -top-1.5 -inset-e-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-xs font-black text-white">
+                <span className="absolute -top-1.5 inset-e-1.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-xs font-black text-white">
                   {cartCount}
                 </span>
               )}
@@ -173,7 +173,7 @@ export default function Navbar() {
               type="button"
               data-no-done
               onClick={onLogin}
-              className="rounded-full bg-rose-dark px-4 py-1.5 font-black text-white transition hover:bg-rose"
+              className="rounded-full bg-rose-dark px-2.5 py-1 text-sm font-black text-white transition hover:bg-rose sm:px-4 sm:py-1.5 sm:text-base"
             >
               {t.auth.loginBtn}
             </button>
@@ -202,7 +202,7 @@ export default function Navbar() {
             onClick={() => setMenuOpen((open) => !open)}
             aria-label={lang === "ar" ? "القائمة" : "Menu"}
             aria-expanded={menuOpen}
-            className="rounded-full bg-rose-dark px-3.5 py-1.5 text-lg font-black text-white transition hover:bg-rose lg:hidden"
+            className="rounded-full bg-rose-dark px-2.5 py-1 text-base font-black text-white transition hover:bg-rose sm:px-3.5 sm:py-1.5 sm:text-lg lg:hidden"
           >
             {menuOpen ? "✕" : "☰"}
           </button>

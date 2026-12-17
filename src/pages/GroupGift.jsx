@@ -58,15 +58,15 @@ export default function GroupGift() {
         <form onSubmit={create} className="mt-5 grid gap-3 sm:grid-cols-2">
           <label className="block">
             <span className="mb-1.5 block font-bold">{L.giftTitle}</span>
-            <input value={form.title} onChange={set('title')} placeholder={L.giftTitlePh} className="input input-bordered w-full rounded-2xl" />
+            <input aria-label="title" name="title" value={form.title} onChange={set('title')} placeholder={L.giftTitlePh} className="input input-bordered w-full rounded-2xl" />
           </label>
           <label className="block">
             <span className="mb-1.5 block font-bold">{L.recipient}</span>
-            <input value={form.recipient} onChange={set('recipient')} placeholder={L.recipientPh} className="input input-bordered w-full rounded-2xl" />
+            <input aria-label="recipient" name="recipient" value={form.recipient} onChange={set('recipient')} placeholder={L.recipientPh} className="input input-bordered w-full rounded-2xl" />
           </label>
           <label className="block">
             <span className="mb-1.5 block font-bold">{L.occasion}</span>
-            <select value={form.occasion} onChange={set('occasion')} className="select select-bordered w-full rounded-2xl">
+            <select aria-label="occasion" name="occasion" value={form.occasion} onChange={set('occasion')} className="select select-bordered w-full rounded-2xl">
               {OCCASION_VALUES.map((value, i) => (
                 <option key={value} value={value}>{L.occasions[i]}</option>
               ))}
@@ -74,7 +74,7 @@ export default function GroupGift() {
           </label>
           <label className="block">
             <span className="mb-1.5 block font-bold">{L.target}</span>
-            <input value={form.target} onChange={set('target')} placeholder={L.targetPh} type="number" min="1" className="input input-bordered w-full rounded-2xl" />
+            <input aria-label="target" name="target" value={form.target} onChange={set('target')} placeholder={L.targetPh} type="number" min="1" className="input input-bordered w-full rounded-2xl" />
           </label>
           {error && <div className="alert alert-error font-bold sm:col-span-2">{error}</div>}
           <button type="submit" className="btn btn-primary btn-lg rounded-full sm:col-span-2">{L.create}</button>

@@ -52,23 +52,23 @@ export default function Corporate() {
       <section className="mt-12 card bg-base-100 p-6 shadow-md md:p-8">
         <h2 className="text-2xl font-extrabold">{c.formTitle}</h2>
         <form onSubmit={submit} className="mt-5 grid gap-4 sm:grid-cols-2">
-          <input value={form.company} onChange={set('company')} placeholder={c.company} className={inputCls} />
-          <input value={form.person} onChange={set('person')} placeholder={c.person} className={inputCls} />
-          <input value={form.phone} onChange={set('phone')} placeholder={c.phone} className={inputCls} dir="rtl" />
-          <select value={form.occasion} onChange={set('occasion')} className="select select-bordered w-full rounded-2xl text-base">
+          <input aria-label="company" name="company" value={form.company} onChange={set('company')} placeholder={c.company} className={inputCls} />
+          <input aria-label="person" name="person" value={form.person} onChange={set('person')} placeholder={c.person} className={inputCls} />
+          <input aria-label="phone" name="phone" value={form.phone} onChange={set('phone')} placeholder={c.phone} className={inputCls} dir="rtl" />
+          <select aria-label="occasion" name="occasion" value={form.occasion} onChange={set('occasion')} className="select select-bordered w-full rounded-2xl text-base">
             {OCCASION_VALUES.map((value, i) => (
               <option key={value} value={value}>{c.occasions[i]}</option>
             ))}
           </select>
           <label className="block">
             <span className="mb-1.5 block font-bold">{c.qty}: {form.qty}</span>
-            <input type="range" min="10" max="1000" step="10" value={form.qty} onChange={set('qty')} className="range range-primary w-full" />
+            <input aria-label="qty" name="qty" type="range" min="10" max="1000" step="10" value={form.qty} onChange={set('qty')} className="range range-primary w-full" />
           </label>
           <label className="block">
             <span className="mb-1.5 block font-bold">{c.budget}</span>
-            <input type="number" min="100" step="50" value={form.budget} onChange={set('budget')} className={inputCls} />
+            <input aria-label="budget" name="budget" type="number" min="100" step="50" value={form.budget} onChange={set('budget')} className={inputCls} />
           </label>
-          <textarea value={form.notes} onChange={set('notes')} placeholder={c.notes} rows={3} className={`${inputCls} sm:col-span-2`} />
+          <textarea aria-label="notes" name="notes" value={form.notes} onChange={set('notes')} placeholder={c.notes} rows={3} className={`${inputCls} sm:col-span-2`} />
           <p className="text-center text-lg font-black text-rose-dark sm:col-span-2">
             {c.estimate(Number(form.qty) || 0, Number(form.budget) || 0)}
           </p>

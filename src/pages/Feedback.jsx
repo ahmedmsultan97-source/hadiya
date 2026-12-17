@@ -67,26 +67,26 @@ export default function Feedback() {
             </button>
           ))}
         </div>
-        <input
+        <input aria-label="name" name="name"
           value={name}
           onFocus={(e) => e.target.select()}
           onChange={(e) => setName(e.target.value)}
           placeholder={L.namePh}
           className="input input-bordered w-full rounded-2xl"
         />
-        <input
+        <input aria-label="phone" name="phone"
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
           placeholder={L.phonePh}
           className="input input-bordered w-full rounded-2xl"
         />
-        <input
+        <input aria-label="subject" name="subject"
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
           placeholder={L.subjectPh}
           className="input input-bordered w-full rounded-2xl"
         />
-        <textarea
+        <textarea aria-label="message" name="message"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder={L.messagePh}

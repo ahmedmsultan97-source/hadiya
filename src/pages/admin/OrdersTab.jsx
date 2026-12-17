@@ -29,7 +29,7 @@ export default function OrdersTab() {
                 <article key={order.number} className="rounded-3xl bg-base-100 p-6 shadow-md">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <h3 className="text-lg font-black">{D.orderNo(order.number)}</h3>
-                    <select
+                    <select aria-label="status" name="status"
                       value={order.status}
                       onChange={(e) => onUpdateOrderStatus(order.number, e.target.value)}
                       className="select select-bordered rounded-full font-bold"

@@ -85,9 +85,9 @@ export default function GiftCard({ gift, L, onContribute }) {
       <form onSubmit={submit} className="mt-5 border-t border-beige-dark pt-5">
         <p className="font-extrabold">{L.contribute}</p>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          <input value={name} onChange={(e) => setName(e.target.value)} placeholder={L.yourName} className="input input-bordered rounded-2xl" />
-          <input value={amount} onChange={(e) => setAmount(e.target.value)} placeholder={L.amount} type="number" min="1" className="input input-bordered rounded-2xl" />
-          <input value={word} onChange={(e) => setWord(e.target.value)} placeholder={L.wordPh} className="input input-bordered rounded-2xl sm:col-span-2" />
+          <input aria-label="name" name="name" value={name} onChange={(e) => setName(e.target.value)} placeholder={L.yourName} className="input input-bordered rounded-2xl" />
+          <input aria-label="amount" name="amount" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder={L.amount} type="number" min="1" className="input input-bordered rounded-2xl" />
+          <input aria-label="word" name="word" value={word} onChange={(e) => setWord(e.target.value)} placeholder={L.wordPh} className="input input-bordered rounded-2xl sm:col-span-2" />
         </div>
         {msg && <p className="mt-2 font-bold text-rose-dark">{msg}</p>}
         <button type="submit" className="btn btn-primary mt-4 rounded-full">{L.addContribution}</button>

@@ -100,7 +100,7 @@ export default function GiftBuilder() {
               </OptionButton>
             ))}
           </div>
-          <textarea
+          <textarea aria-label="cardText" name="cardText"
             value={cardText}
             onChange={(e) => setCardText(e.target.value)}
             placeholder={B.cardPh}

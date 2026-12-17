@@ -20,15 +20,15 @@ export default function SettingsTab() {
           <p className="mt-1 text-muted">{S.settingsHint}</p>
           <div className="mt-6 grid gap-4 rounded-3xl bg-base-100 p-6 shadow-md md:grid-cols-2">
             <label className="block"><span className="mb-1.5 block font-bold">{S.deliveryFee}</span>
-              <input type="number" min="0" value={settingsForm.deliveryFee} onChange={(e) => setSettingsForm({ ...settingsForm, deliveryFee: Number(e.target.value) })} className="input input-bordered w-full rounded-2xl" /></label>
+              <input aria-label="deliveryFee" name="deliveryFee" type="number" min="0" value={settingsForm.deliveryFee} onChange={(e) => setSettingsForm({ ...settingsForm, deliveryFee: Number(e.target.value) })} className="input input-bordered w-full rounded-2xl" /></label>
             <label className="block"><span className="mb-1.5 block font-bold">{S.freeThreshold}</span>
-              <input type="number" min="0" value={settingsForm.freeThreshold} onChange={(e) => setSettingsForm({ ...settingsForm, freeThreshold: Number(e.target.value) })} className="input input-bordered w-full rounded-2xl" /></label>
+              <input aria-label="freeThreshold" name="freeThreshold" type="number" min="0" value={settingsForm.freeThreshold} onChange={(e) => setSettingsForm({ ...settingsForm, freeThreshold: Number(e.target.value) })} className="input input-bordered w-full rounded-2xl" /></label>
             <label className="block"><span className="mb-1.5 block font-bold">{S.dealDiscount}</span>
-              <input type="number" min="0" max="90" value={settingsForm.dealDiscount} onChange={(e) => setSettingsForm({ ...settingsForm, dealDiscount: Number(e.target.value) })} className="input input-bordered w-full rounded-2xl" /></label>
+              <input aria-label="dealDiscount" name="dealDiscount" type="number" min="0" max="90" value={settingsForm.dealDiscount} onChange={(e) => setSettingsForm({ ...settingsForm, dealDiscount: Number(e.target.value) })} className="input input-bordered w-full rounded-2xl" /></label>
             <label className="block"><span className="mb-1.5 block font-bold">{S.promoAr}</span>
-              <input value={settingsForm.promoAr} onChange={(e) => setSettingsForm({ ...settingsForm, promoAr: e.target.value })} className="input input-bordered w-full rounded-2xl" /></label>
+              <input aria-label="promoAr" name="promoAr" value={settingsForm.promoAr} onChange={(e) => setSettingsForm({ ...settingsForm, promoAr: e.target.value })} className="input input-bordered w-full rounded-2xl" /></label>
             <label className="block md:col-span-2"><span className="mb-1.5 block font-bold">{S.promoEn}</span>
-              <input value={settingsForm.promoEn} onChange={(e) => setSettingsForm({ ...settingsForm, promoEn: e.target.value })} className="input input-bordered w-full rounded-2xl" dir="ltr" /></label>
+              <input aria-label="promoEn" name="promoEn" value={settingsForm.promoEn} onChange={(e) => setSettingsForm({ ...settingsForm, promoEn: e.target.value })} className="input input-bordered w-full rounded-2xl" dir="ltr" /></label>
             <div className="md:col-span-2">
               <button type="button" onClick={() => { onSaveSettings(settingsForm); setSettingsMsg(S.saved) }} className="btn btn-primary rounded-full">{S.save}</button>
               {settingsMsg && <span className="ms-3 font-bold text-green-600">{settingsMsg}</span>}
@@ -37,9 +37,9 @@ export default function SettingsTab() {
           <div className="mt-4 rounded-3xl bg-base-100 p-6 shadow-md">
             <h3 className="text-lg font-extrabold">{lang === 'ar' ? '🔐 تغيير كلمة مرور الأدمن' : '🔐 Change admin password'}</h3>
             <div className="mt-4 grid gap-3 md:grid-cols-3">
-              <input type="password" value={pw.current} onChange={(e) => setPw({ ...pw, current: e.target.value })} placeholder={lang === 'ar' ? 'كلمة المرور الحالية' : 'Current password'} className="input input-bordered rounded-2xl" />
-              <input type="password" value={pw.next} onChange={(e) => setPw({ ...pw, next: e.target.value })} placeholder={lang === 'ar' ? 'كلمة المرور الجديدة' : 'New password'} className="input input-bordered rounded-2xl" />
-              <input type="password" value={pw.confirm} onChange={(e) => setPw({ ...pw, confirm: e.target.value })} placeholder={lang === 'ar' ? 'تأكيد الجديدة' : 'Confirm new'} className="input input-bordered rounded-2xl" />
+              <input aria-label="current" name="current" type="password" value={pw.current} onChange={(e) => setPw({ ...pw, current: e.target.value })} placeholder={lang === 'ar' ? 'كلمة المرور الحالية' : 'Current password'} className="input input-bordered rounded-2xl" />
+              <input aria-label="next" name="next" type="password" value={pw.next} onChange={(e) => setPw({ ...pw, next: e.target.value })} placeholder={lang === 'ar' ? 'كلمة المرور الجديدة' : 'New password'} className="input input-bordered rounded-2xl" />
+              <input aria-label="confirm" name="confirm" type="password" value={pw.confirm} onChange={(e) => setPw({ ...pw, confirm: e.target.value })} placeholder={lang === 'ar' ? 'تأكيد الجديدة' : 'Confirm new'} className="input input-bordered rounded-2xl" />
             </div>
             <button type="button" className="btn btn-primary mt-4 rounded-full" onClick={async () => {
               if (pw.next.length < 6) { setPwMsg(lang === 'ar' ? 'الجديدة لازم 6 حروف على الأقل ✍️' : 'New password needs at least 6 characters ✍️'); return }

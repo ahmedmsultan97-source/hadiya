@@ -102,16 +102,16 @@ export default function Login() {
             {mode === 'register' && (
               <div>
                 <label className="mb-1.5 block font-bold">{A.name}</label>
-                <input value={name} onChange={(e) => setName(e.target.value)} className={inputCls} placeholder={A.namePh} />
+                <input aria-label="name" name="name" value={name} onChange={(e) => setName(e.target.value)} className={inputCls} placeholder={A.namePh} />
               </div>
             )}
             <div>
               <label className="mb-1.5 block font-bold">{A.email}</label>
-              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputCls} placeholder="name@email.com" dir="ltr" />
+              <input aria-label="email" name="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputCls} placeholder="name@email.com" dir="ltr" />
             </div>
             <div>
               <label className="mb-1.5 block font-bold">{A.password}</label>
-              <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} className={inputCls} placeholder="••••••••" dir="ltr" />
+              <input aria-label="password" name="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} className={inputCls} placeholder="••••••••" dir="ltr" />
               {mode === 'register' && password && (
                 <p className={`mt-1.5 text-sm font-bold ${strength === 2 ? 'text-green-600' : strength === 1 ? 'text-gold' : 'text-rose-dark'}`}>
                   {lang === 'ar' ? 'قوة كلمة المرور: ' : 'Password strength: '}{strengthLabel}
@@ -121,7 +121,7 @@ export default function Login() {
             {mode === 'register' && (
               <div>
                 <label className="mb-1.5 block font-bold">{lang === 'ar' ? 'أكّد كلمة المرور' : 'Confirm password'}</label>
-                <input type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} className={inputCls} placeholder="••••••••" dir="ltr" />
+                <input aria-label="confirm" name="confirm" type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} className={inputCls} placeholder="••••••••" dir="ltr" />
               </div>
             )}
 

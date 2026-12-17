@@ -93,7 +93,7 @@ export default function Product({ product }) {
               ))}
             </div>
           </div>
-          <textarea
+          <textarea aria-label="cardText" name="cardText"
             value={cardText}
             onChange={(e) => setCardText(e.target.value)}
             placeholder={P.cardPh}

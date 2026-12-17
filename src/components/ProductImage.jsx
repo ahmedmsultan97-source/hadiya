@@ -15,6 +15,8 @@ export default function ProductImage({ src, emoji, alt = '', className = '' }) {
     <img
       src={src}
       alt={alt}
+      width={800}
+      height={600}
       loading="lazy"
       decoding="async"
       onLoad={() => setLoaded(true)}

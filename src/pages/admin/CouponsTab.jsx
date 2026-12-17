@@ -13,14 +13,14 @@ export default function CouponsTab() {
 <>
           <h2 className="mt-10 text-2xl font-extrabold">{S.couponsTitle}</h2>
           <div className="mt-6 grid gap-3 rounded-3xl bg-base-100 p-6 shadow-md md:grid-cols-5">
-            <input value={couponForm.code} onChange={(e) => setCouponForm({ ...couponForm, code: e.target.value.toUpperCase() })} placeholder={S.code} className="input input-bordered rounded-2xl" dir="ltr" />
-            <select value={couponForm.type} onChange={(e) => setCouponForm({ ...couponForm, type: e.target.value })} className="select select-bordered rounded-2xl">
+            <input aria-label="code" name="code" value={couponForm.code} onChange={(e) => setCouponForm({ ...couponForm, code: e.target.value.toUpperCase() })} placeholder={S.code} className="input input-bordered rounded-2xl" dir="ltr" />
+            <select aria-label="type" name="type" value={couponForm.type} onChange={(e) => setCouponForm({ ...couponForm, type: e.target.value })} className="select select-bordered rounded-2xl">
               <option value="percent">{S.percent}</option>
               <option value="fixed">{S.fixed}</option>
               <option value="ship">{S.ship}</option>
             </select>
-            <input type="number" min="0" value={couponForm.value} onChange={(e) => setCouponForm({ ...couponForm, value: e.target.value })} placeholder={S.value} className="input input-bordered rounded-2xl" />
-            <input type="number" min="0" value={couponForm.min} onChange={(e) => setCouponForm({ ...couponForm, min: e.target.value })} placeholder={S.min} className="input input-bordered rounded-2xl" />
+            <input aria-label="value" name="value" type="number" min="0" value={couponForm.value} onChange={(e) => setCouponForm({ ...couponForm, value: e.target.value })} placeholder={S.value} className="input input-bordered rounded-2xl" />
+            <input aria-label="min" name="min" type="number" min="0" value={couponForm.min} onChange={(e) => setCouponForm({ ...couponForm, min: e.target.value })} placeholder={S.min} className="input input-bordered rounded-2xl" />
             <button type="button" onClick={() => {
               if (!couponForm.code.trim()) return
               const value = Number(couponForm.value) || 0

@@ -39,7 +39,7 @@ export default function DiscountsSection({ subtotal }) {
         ) : (
           <div className="mb-4">
             <div className="flex gap-2">
-              <input
+              <input aria-label="code" name="code"
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
                 placeholder={C.couponPh}
@@ -67,7 +67,7 @@ export default function DiscountsSection({ subtotal }) {
         ) : (
           <div className="mb-4">
             <div className="flex gap-2">
-              <input
+              <input aria-label="voucherCode" name="voucherCode"
                 value={voucherCode}
                 onChange={(e) => setVoucherCode(e.target.value)}
                 placeholder={lang === 'ar' ? 'عندك كارت إهداء؟ اكتب الكود هنا (GIFT-…)' : 'Have a gift voucher? Enter its code (GIFT-…)'}
@@ -91,7 +91,7 @@ export default function DiscountsSection({ subtotal }) {
             <span className="font-bold">
               ⭐ {lang === 'ar' ? `عندك ${points} نقطة — استخدمها واخصم ${Math.floor(points / 100) * 50} ${cur}` : `You have ${points} points — redeem ${Math.floor(points / 100) * 50} ${cur} off`}
             </span>
-            <input type="checkbox" checked={usePoints} onChange={(e) => onTogglePoints(e.target.checked)} className="toggle toggle-primary" />
+            <input aria-label="checkbox" name="checkbox" type="checkbox" checked={usePoints} onChange={(e) => onTogglePoints(e.target.checked)} className="toggle toggle-primary" />
           </label>
         )}
     </>

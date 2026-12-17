@@ -84,11 +84,11 @@ export default function Account() {
         <form onSubmit={addReminder} className="mt-5 grid gap-3 sm:grid-cols-2">
           <label className="block">
             <span className="mb-1.5 block font-bold">{R.person}</span>
-            <input value={person} onChange={(e) => setPerson(e.target.value)} placeholder={R.personPh} className="input input-bordered w-full rounded-2xl text-base" />
+            <input aria-label="person" name="person" value={person} onChange={(e) => setPerson(e.target.value)} placeholder={R.personPh} className="input input-bordered w-full rounded-2xl text-base" />
           </label>
           <label className="block">
             <span className="mb-1.5 block font-bold">{R.occasion}</span>
-            <select value={occasion} onChange={(e) => setOccasion(e.target.value)} className="select select-bordered w-full rounded-2xl text-base">
+            <select aria-label="occasion" name="occasion" value={occasion} onChange={(e) => setOccasion(e.target.value)} className="select select-bordered w-full rounded-2xl text-base">
               {OCCASION_VALUES.map((value, i) => (
                 <option key={value} value={value}>{R.occasions[i]}</option>
               ))}
@@ -96,7 +96,7 @@ export default function Account() {
           </label>
           <label className="block">
             <span className="mb-1.5 block font-bold">{R.date}</span>
-            <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="input input-bordered w-full rounded-2xl text-base" />
+            <input aria-label="date" name="date" type="date" value={date} onChange={(e) => setDate(e.target.value)} className="input input-bordered w-full rounded-2xl text-base" />
           </label>
           <div className="flex items-end">
             <button type="submit" className="btn btn-primary w-full rounded-full">{R.add}</button>
@@ -135,9 +135,9 @@ export default function Account() {
       <section className="mt-12 card bg-base-100 p-6 shadow-md">
         <h2 className="text-2xl font-extrabold">{lang === 'ar' ? '🔐 تغيير كلمة المرور' : '🔐 Change password'}</h2>
         <form onSubmit={submitPassword} className="mt-5 grid gap-3 sm:grid-cols-3">
-          <input type="password" value={pw.current} onChange={(e) => setPw({ ...pw, current: e.target.value })} placeholder={lang === 'ar' ? 'كلمة المرور الحالية' : 'Current password'} className="input input-bordered rounded-2xl" dir="ltr" />
-          <input type="password" value={pw.next} onChange={(e) => setPw({ ...pw, next: e.target.value })} placeholder={lang === 'ar' ? 'الجديدة (6+ حروف)' : 'New (6+ chars)'} className="input input-bordered rounded-2xl" dir="ltr" />
-          <input type="password" value={pw.confirm} onChange={(e) => setPw({ ...pw, confirm: e.target.value })} placeholder={lang === 'ar' ? 'أكّد الجديدة' : 'Confirm new'} className="input input-bordered rounded-2xl" dir="ltr" />
+          <input aria-label="current" name="current" type="password" value={pw.current} onChange={(e) => setPw({ ...pw, current: e.target.value })} placeholder={lang === 'ar' ? 'كلمة المرور الحالية' : 'Current password'} className="input input-bordered rounded-2xl" dir="ltr" />
+          <input aria-label="next" name="next" type="password" value={pw.next} onChange={(e) => setPw({ ...pw, next: e.target.value })} placeholder={lang === 'ar' ? 'الجديدة (6+ حروف)' : 'New (6+ chars)'} className="input input-bordered rounded-2xl" dir="ltr" />
+          <input aria-label="confirm" name="confirm" type="password" value={pw.confirm} onChange={(e) => setPw({ ...pw, confirm: e.target.value })} placeholder={lang === 'ar' ? 'أكّد الجديدة' : 'Confirm new'} className="input input-bordered rounded-2xl" dir="ltr" />
           <button type="submit" className="btn btn-primary rounded-full sm:col-span-3">{lang === 'ar' ? 'غيّر كلمة المرور' : 'Change password'}</button>
         </form>
         {pwMsg && <p className="mt-3 font-bold text-rose-dark">{pwMsg}</p>}

@@ -89,14 +89,14 @@ export default function Checkout() {
 
       <div className="mt-10 grid gap-8 md:grid-cols-5">
         <section className="space-y-4 md:col-span-3">
-          <input value={form.name} onChange={set('name')} placeholder={K.namePh} className={inputCls} />
-          <input value={form.phone} onChange={set('phone')} placeholder={K.phonePh} className={inputCls} dir="rtl" />
-          <select value={form.city} onChange={set('city')} className={selectCls}>
+          <input aria-label="name" name="name" value={form.name} onChange={set('name')} placeholder={K.namePh} className={inputCls} />
+          <input aria-label="phone" name="phone" value={form.phone} onChange={set('phone')} placeholder={K.phonePh} className={inputCls} dir="rtl" />
+          <select aria-label="city" name="city" value={form.city} onChange={set('city')} className={selectCls}>
             {cityValues.map((c, i) => (
               <option key={c} value={c}>{K.cities[i]}</option>
             ))}
           </select>
-          <textarea value={form.address} onChange={set('address')} placeholder={K.addressPh} rows={3} className={inputCls} />
+          <textarea aria-label="address" name="address" value={form.address} onChange={set('address')} placeholder={K.addressPh} rows={3} className={inputCls} />
 
           <div className="card bg-base-100 p-5 shadow-md">
             <p className="font-extrabold">{L.title}</p>
@@ -104,7 +104,7 @@ export default function Checkout() {
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <label className="block">
                 <span className="mb-1.5 block font-bold">{L.date}</span>
-                <input
+                <input aria-label="deliveryDate" name="deliveryDate"
                   type="date"
                   value={form.deliveryDate}
                   min={dateAfter(1)}
@@ -115,7 +115,7 @@ export default function Checkout() {
               </label>
               <label className="block">
                 <span className="mb-1.5 block font-bold">{L.slot}</span>
-                <select value={form.deliverySlot} onChange={set('deliverySlot')} className={selectCls}>
+                <select aria-label="deliverySlot" name="deliverySlot" value={form.deliverySlot} onChange={set('deliverySlot')} className={selectCls}>
                   {SLOT_VALUES.map((slot, i) => (
                     <option key={slot} value={slot}>{L.slots[i]}</option>
                   ))}
@@ -127,7 +127,7 @@ export default function Checkout() {
           <div className="card bg-base-100 p-5 shadow-md">
             <label className="flex cursor-pointer items-center justify-between gap-3">
               <span className="font-extrabold">{ANON_LABELS[lang].title}</span>
-              <input
+              <input aria-label="checkbox" name="checkbox"
                 type="checkbox"
                 checked={form.anonymous}
                 onChange={(e) => setForm((prev) => ({ ...prev, anonymous: e.target.checked }))}
@@ -137,8 +137,8 @@ export default function Checkout() {
             <p className="mt-1 text-sm text-muted">{ANON_LABELS[lang].hint}</p>
             {form.anonymous && (
               <div className="mt-4 space-y-3">
-                <input value={form.recipientName} onChange={set('recipientName')} placeholder={ANON_LABELS[lang].recipientName} className={inputCls} />
-                <input value={form.recipientPhone} onChange={set('recipientPhone')} placeholder={ANON_LABELS[lang].recipientPhone} className={inputCls} dir="rtl" />
+                <input aria-label="recipientName" name="recipientName" value={form.recipientName} onChange={set('recipientName')} placeholder={ANON_LABELS[lang].recipientName} className={inputCls} />
+                <input aria-label="recipientPhone" name="recipientPhone" value={form.recipientPhone} onChange={set('recipientPhone')} placeholder={ANON_LABELS[lang].recipientPhone} className={inputCls} dir="rtl" />
                 <p className="text-sm font-bold text-rose-dark">{ANON_LABELS[lang].note}</p>
               </div>
             )}
@@ -149,7 +149,7 @@ export default function Checkout() {
             <div className="mt-3 space-y-2">
               {PAYMENT_METHODS.map((method) => (
                 <label key={method.id} className="flex cursor-pointer items-center gap-3 font-semibold">
-                  <input
+                  <input aria-label="payment"
                     type="radio"
                     name="payment"
                     checked={form.payment === method.value}
@@ -168,7 +168,7 @@ export default function Checkout() {
             )}
             {form.payment === 'محفظة موبايل' && (
               <div className="mt-3">
-                <input value={form.walletNumber} onChange={set('walletNumber')} placeholder={PAY_LABELS[lang].walletPh} className={inputCls} dir="rtl" />
+                <input aria-label="walletNumber" name="walletNumber" value={form.walletNumber} onChange={set('walletNumber')} placeholder={PAY_LABELS[lang].walletPh} className={inputCls} dir="rtl" />
                 <p className="mt-2 text-sm font-semibold text-muted">{PAY_LABELS[lang].walletNote}</p>
               </div>
             )}

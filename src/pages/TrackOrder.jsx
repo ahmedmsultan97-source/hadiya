@@ -182,7 +182,7 @@ export default function TrackOrder() {
           <div className="grid gap-4">
             <div>
               <label className="mb-1.5 block font-bold">{K.numberLabel}</label>
-              <input
+              <input aria-label="numberInput" name="numberInput"
                 value={numberInput}
                 onChange={(e) => setNumberInput(e.target.value)}
                 className="input input-bordered w-full rounded-2xl text-base"
@@ -193,7 +193,7 @@ export default function TrackOrder() {
             </div>
             <div>
               <label className="mb-1.5 block font-bold">{K.phoneLabel}</label>
-              <input
+              <input aria-label="phoneInput" name="phoneInput"
                 value={phoneInput}
                 onChange={(e) => setPhoneInput(e.target.value)}
                 className="input input-bordered w-full rounded-2xl text-base"

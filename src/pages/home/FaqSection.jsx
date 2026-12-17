@@ -15,7 +15,7 @@ export default function FaqSection() {
           <div className="mt-10 space-y-3">
             {faqFor(settings?.freeThreshold ?? 1000)[lang].map((item) => (
               <div key={item.q} className="collapse collapse-arrow bg-base-100 shadow-md">
-                <input type="checkbox" />
+                <input aria-label="checkbox" name="checkbox" type="checkbox" />
                 <div className="collapse-title font-extrabold">{item.q}</div>
                 <div className="collapse-content leading-relaxed text-muted">
                   <p>{item.a}</p>

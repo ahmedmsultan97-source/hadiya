@@ -41,7 +41,7 @@ export default function Voucher() {
             </button>
           ))}
         </div>
-        <input
+        <input aria-label="to" name="to"
           value={to}
           onChange={(e) => setTo(e.target.value)}
           placeholder={L.to}
@@ -54,7 +54,7 @@ export default function Voucher() {
           ))}
         </div>
         {pay === 'wallet' && (
-          <input value={wallet} onChange={(e) => setWallet(e.target.value)} placeholder={lang === 'ar' ? 'رقم المحفظة' : 'Wallet number'} className="input input-bordered mt-3 w-full rounded-2xl" />
+          <input aria-label="wallet" name="wallet" value={wallet} onChange={(e) => setWallet(e.target.value)} placeholder={lang === 'ar' ? 'رقم المحفظة' : 'Wallet number'} className="input input-bordered mt-3 w-full rounded-2xl" />
         )}
         {payError && <p className="mt-3 font-bold text-rose-dark">{payError}</p>}
         <button

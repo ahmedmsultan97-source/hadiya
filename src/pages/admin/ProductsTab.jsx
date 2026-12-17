@@ -31,17 +31,17 @@ export default function ProductsTab() {
           <section className="mt-6 rounded-3xl bg-base-100 p-6 shadow-md">
             <h3 className="font-extrabold">{form.id ? `${L.edit}: ${form.name}` : L.addNew}</h3>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              <input value={form.name} onChange={setF('name')} placeholder={L.namePh} className="input input-bordered rounded-2xl" />
-              <input value={form.nameEn} onChange={setF('nameEn')} placeholder={L.nameEnPh} className="input input-bordered rounded-2xl" dir="ltr" />
-              <input value={form.price} onChange={setF('price')} placeholder={L.pricePh} type="number" min="1" className="input input-bordered rounded-2xl" />
-              <select value={form.category} onChange={setF('category')} className="select select-bordered rounded-2xl">
+              <input aria-label="name" name="name" value={form.name} onChange={setF('name')} placeholder={L.namePh} className="input input-bordered rounded-2xl" />
+              <input aria-label="nameEn" name="nameEn" value={form.nameEn} onChange={setF('nameEn')} placeholder={L.nameEnPh} className="input input-bordered rounded-2xl" dir="ltr" />
+              <input aria-label="price" name="price" value={form.price} onChange={setF('price')} placeholder={L.pricePh} type="number" min="1" className="input input-bordered rounded-2xl" />
+              <select aria-label="category" name="category" value={form.category} onChange={setF('category')} className="select select-bordered rounded-2xl">
                 {categories.filter((c) => c !== 'الكل').map((c) => (
                   <option key={c} value={c}>{t.categories[c] || c}</option>
                 ))}
               </select>
-              <input value={form.emoji} onChange={setF('emoji')} placeholder={L.emojiPh} className="input input-bordered rounded-2xl" />
-              <input value={form.image} onChange={setF('image')} placeholder={L.imagePh} className="input input-bordered rounded-2xl" dir="ltr" />
-              <input value={form.desc} onChange={setF('desc')} placeholder={L.descPh} className="input input-bordered rounded-2xl sm:col-span-2" />
+              <input aria-label="emoji" name="emoji" value={form.emoji} onChange={setF('emoji')} placeholder={L.emojiPh} className="input input-bordered rounded-2xl" />
+              <input aria-label="image" name="image" value={form.image} onChange={setF('image')} placeholder={L.imagePh} className="input input-bordered rounded-2xl" dir="ltr" />
+              <input aria-label="desc" name="desc" value={form.desc} onChange={setF('desc')} placeholder={L.descPh} className="input input-bordered rounded-2xl sm:col-span-2" />
             </div>
             {formMsg && <p className="mt-3 font-bold text-rose-dark">{formMsg}</p>}
             <div className="mt-4 flex flex-wrap gap-2">

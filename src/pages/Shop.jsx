@@ -154,13 +154,13 @@ export default function Shop() {
 
       {/* بحث وفلترة وترتيب */}
       <div className="mx-auto mt-8 flex max-w-3xl flex-wrap items-center justify-center gap-3">
-        <input
+        <input aria-label="query" name="query"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={s.searchPh}
           className="input input-bordered w-full min-w-0 flex-1 rounded-full sm:min-w-56"
         />
-        <select
+        <select aria-label="sort" name="sort"
           value={sort}
           onChange={(e) => setSort(e.target.value)}
           className="select select-bordered rounded-full"

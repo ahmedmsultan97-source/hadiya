@@ -57,7 +57,7 @@ export default function ReviewsSection({ product }) {
           }}
         >
           <h3 className="text-xl font-extrabold">{P.writeReview}</h3>
-          <input
+          <input aria-label="userName" name="userName"
             value={userName}
             readOnly
             placeholder={P.namePh}
@@ -78,7 +78,7 @@ export default function ReviewsSection({ product }) {
               </button>
             ))}
           </div>
-          <textarea
+          <textarea aria-label="reviewText" name="reviewText"
             value={reviewText}
             onChange={(e) => setReviewText(e.target.value)}
             placeholder={P.reviewPh}
